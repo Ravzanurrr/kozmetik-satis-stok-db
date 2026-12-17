@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X19 Cosmetics — Ana Sayfa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C77B86',
+        'cream-highlight': '#FAF3EB',
+        'light-primary': '#8A4853',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A6606B',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#77565A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD2D6',
+        'light-on-secondary-container': '#7A585C',
+        'light-tertiary': '#2E6743',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#48805A',
+        'light-on-tertiary-container': '#F6FFF4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#201A1B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E4D7D7',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEF0F1',
+        'light-surface-container': '#F8EBEB',
+        'light-surface-container-high': '#F2E5E5',
+        'light-surface-container-highest': '#EDDFE0',
+        'light-on-surface': '#201A1B',
+        'light-surface-variant': '#F4DDDF',
+        'light-on-surface-variant': '#524345',
+        'light-outline': '#857374',
+        'light-outline-variant': '#D7C1C3',
+        'light-inverse-surface': '#362F2F',
+        'light-inverse-on-surface': '#FBEEEE',
+        'light-inverse-primary': '#FFB2BC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2BC',
+        'dark-on-primary': '#551E29',
+        'dark-primary-container': '#C77B86',
+        'dark-on-primary-container': '#390814',
+        'dark-secondary': '#E7BCC0',
+        'dark-on-secondary': '#44292D',
+        'dark-secondary-container': '#5D3E43',
+        'dark-on-secondary-container': '#D4ABAF',
+        'dark-tertiary': '#98D4A8',
+        'dark-on-tertiary': '#00391D',
+        'dark-tertiary-container': '#649D75',
+        'dark-on-tertiary-container': '#00200E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#181212',
+        'dark-on-background': '#EDDFE0',
+        'dark-surface': '#181212',
+        'dark-surface-dim': '#181212',
+        'dark-surface-bright': '#3F3738',
+        'dark-surface-container-lowest': '#120D0D',
+        'dark-surface-container-low': '#201A1B',
+        'dark-surface-container': '#251E1F',
+        'dark-surface-container-high': '#2F2829',
+        'dark-surface-container-highest': '#3A3334',
+        'dark-on-surface': '#EDDFE0',
+        'dark-surface-variant': '#524345',
+        'dark-on-surface-variant': '#D7C1C3',
+        'dark-outline': '#9F8C8E',
+        'dark-outline-variant': '#524345',
+        'dark-inverse-surface': '#EDDFE0',
+        'dark-inverse-on-surface': '#362F2F',
+        'dark-inverse-primary': '#8C4B55',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-[256px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Yan Menü -->
+    <aside class="min-h-[1024px] bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">X19 Cosmetics</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nişantaşı · Kasa #04</span>
+          </div>
+        </div>
+
+        <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
+          <a href="#ana-sayfa" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Ana Sayfa</span>
+          </a>
+          <a href="../pos-register/POSRegisterCheckout.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-lg">Kasa / Satış</span>
+          </a>
+          <a href="../pos-inventory/InventoryGrid.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Ürünler &amp; Stok</span>
+          </a>
+          <a href="#satis-gecmisi" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Satış Geçmişi</span>
+          </a>
+          <a href="#personel" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Personel</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md">SY</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Selin Yılmaz</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza Müdürü</span>
+          </div>
+        </div>
+        <a href="../pos-login/POSLoginAndVerification.html" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Ana Çalışma Alanı -->
+    <div class="flex flex-col min-w-0 bg-light-surface">
+
+      <header class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant bg-light-surface flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            İyi günler, Selin
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            16 Aralık Çarşamba · Kasa #04 açık · Katalog 2 dk önce senkronize edildi
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-64">
+            <span class="sr-only font-body text-label-md" data-design-text-token="label-md">Barkod veya ürün ara</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+            <input id="dashboard-search" type="search" placeholder="Barkod, ürün veya sipariş ara..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+          </label>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-lg">Yeni Satış</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-gutter-xl max-w-[1280px] w-full">
+
+        <!-- KPI Kartları -->
+        <section aria-label="Günlük mağaza özeti" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Toplam Satış</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">payments</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₺168.717,50</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[16px] text-light-tertiary" aria-hidden="true">trending_up</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-tertiary tabular-nums">Düne göre +%12,4</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Net Kâr</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">shopping_bag</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₺62.425,00</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">64 işlem · Ort. ₺2.636,21</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Kritik Stok Uyarıları</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">inventory_2</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">7</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">3 serum, 4 ruj alt sınırda</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Yaklaşan SKT (30 gün)</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">event_upcoming</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sıradaki: İpek Mat Pudra</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Kritik Stok Tablosu -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Kritik Stok Uyarıları</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza alt sınırının altındaki kozmetik ürünleri</p>
+            </div>
+            <a href="../pos-inventory/InventoryGrid.html" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Tüm 184 ürünü gör</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Barkod</span>
+                  </th>
+                  <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Ürün Adı</span>
+                  </th>
+                  <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Marka</span>
+                  </th>
+                  <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Alış Fiyatı</span>
+                  </th>
+                  <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Satış Fiyatı</span>
+                  </th>
+                  <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Stok Adedi</span>
+                  </th>
+                  <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Son Kullanma Tarihi</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="low-stock-tbody" class="divide-y divide-light-outline-variant">
+                <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8691042001</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Kadife Gül Ruj</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #04 · Gül Kurusu</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺520,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.190,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-body text-label-md tabular-nums">
+                      2 adet
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">14.08.2027</span>
+                  </td>
+                </tr>
+
+                <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8692088002</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Hyalüronik Nem Serumu</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">30ml · Damlalıklı</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺1.050,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺2.380,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md tabular-nums">
+                      4 adet
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">22.11.2027</span>
+                  </td>
+                </tr>
+
+                <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8693115003</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">İpek Mat Pudra</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #01 · Sıcak Fildişi</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺710,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.610,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-body text-label-md tabular-nums">
+                      3 adet
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">05.02.2027</span>
+                  </td>
+                </tr>
+
+                <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8694019004</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Aydınlatıcı Allık</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #02 · Gül Şampanya</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺590,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.330,00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md tabular-nums">
+                      5 adet
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">19.06.2027</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Son Kasa İşlemleri -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Son Kasa İşlemleri</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kasa #04 anlık satış akışı</p>
+            </div>
+            <a href="#satis-gecmisi" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Tüm satışlar</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </header>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant">
+            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#KASA-4821</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 ürün · Ödeme Türü: Kredi Kartı · 11:58</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺4.970,00</span>
+            </li>
+
+            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#KASA-4820</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 ürün · Ödeme Türü: Nakit · 11:44</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺2.397,50</span>
+            </li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('dashboard-search');
+      const rows = Array.from(document.querySelectorAll('.stock-row'));
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          const query = e.target.value.trim().toLowerCase();
+          rows.forEach(function (row) {
+            const text = row.textContent.toLowerCase();
+            row.hidden = query !== '' && !text.includes(query);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

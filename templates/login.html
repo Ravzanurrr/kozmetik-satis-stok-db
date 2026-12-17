@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X19 Cosmetics — Personel Girişi ve Doğrulama</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C77B86',
+        'cream-highlight': '#FAF3EB',
+        'light-primary': '#8A4853',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A6606B',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#77565A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD2D6',
+        'light-on-secondary-container': '#7A585C',
+        'light-tertiary': '#2E6743',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#48805A',
+        'light-on-tertiary-container': '#F6FFF4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#201A1B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E4D7D7',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEF0F1',
+        'light-surface-container': '#F8EBEB',
+        'light-surface-container-high': '#F2E5E5',
+        'light-surface-container-highest': '#EDDFE0',
+        'light-on-surface': '#201A1B',
+        'light-surface-variant': '#F4DDDF',
+        'light-on-surface-variant': '#524345',
+        'light-outline': '#857374',
+        'light-outline-variant': '#D7C1C3',
+        'light-inverse-surface': '#362F2F',
+        'light-inverse-on-surface': '#FBEEEE',
+        'light-inverse-primary': '#FFB2BC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2BC',
+        'dark-on-primary': '#551E29',
+        'dark-primary-container': '#C77B86',
+        'dark-on-primary-container': '#390814',
+        'dark-secondary': '#E7BCC0',
+        'dark-on-secondary': '#44292D',
+        'dark-secondary-container': '#5D3E43',
+        'dark-on-secondary-container': '#D4ABAF',
+        'dark-tertiary': '#98D4A8',
+        'dark-on-tertiary': '#00391D',
+        'dark-tertiary-container': '#649D75',
+        'dark-on-tertiary-container': '#00200E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#181212',
+        'dark-on-background': '#EDDFE0',
+        'dark-surface': '#181212',
+        'dark-surface-dim': '#181212',
+        'dark-surface-bright': '#3F3738',
+        'dark-surface-container-lowest': '#120D0D',
+        'dark-surface-container-low': '#201A1B',
+        'dark-surface-container': '#251E1F',
+        'dark-surface-container-high': '#2F2829',
+        'dark-surface-container-highest': '#3A3334',
+        'dark-on-surface': '#EDDFE0',
+        'dark-surface-variant': '#524345',
+        'dark-on-surface-variant': '#D7C1C3',
+        'dark-outline': '#9F8C8E',
+        'dark-outline-variant': '#524345',
+        'dark-inverse-surface': '#EDDFE0',
+        'dark-inverse-on-surface': '#362F2F',
+        'dark-inverse-primary': '#8C4B55',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Marka ve Vitrin Paneli -->
+    <aside class="lg:col-span-5 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">X19 Cosmetics</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kozmetik Atölyesi</span>
+          </div>
+        </div>
+        <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">
+          Stok ve Kasa
+        </span>
+      </header>
+
+      <div class="flex flex-col gap-gutter-lg my-auto">
+        <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdAeELjj6kBvDNYtH4Ow17WRgw0_ZpP4MRIyI6kcqSccsN7Be23MiYQviqAqwipMn2KbpNL3FfyCOjEFIwC25UppwT_feIaBANYnm8k3zMpSH5xLHYLzNCkSADfuOJtmR1nIGkkkDkSTtch07g2krnqg2iiXj5odjasoWeWFBIWXFcG-IBazQR8ojdgZbLIHTI_RD6AF_SV9Q_gOt0aOI7FZhxtBqSFN_g3QNoaExTM5vDCxeP4WG0L0IZhQ" alt="Krem taş üzerinde pembe altın kapaklı minimalist kozmetik şişeleri" class="w-full h-96 object-cover">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+            Özenli stok ve hızlı kasa yönetimi
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            Anlık renk stoğu, son kullanma tarihi takibi ve kusursuz mağaza kasa kontrolü.
+          </p>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Nişantaşı Mağaza · Kasa #04</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px] text-light-tertiary" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Katalog senkronize</span>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Sağ Giriş Formu Paneli -->
+    <main class="lg:col-span-7 bg-light-surface p-gutter-xl flex flex-col justify-between items-center">
+      <div class="w-full max-w-md flex items-center justify-between pt-gutter-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Kasa v4.2 · Mağaza Sürümü
+        </span>
+        <button type="button" id="open-verify-trigger" class="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-primary-container font-body text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mark_email_read</span>
+          <span data-design-text-token="label-md">6 haneli kodu gir</span>
+        </button>
+      </div>
+
+      <section class="w-full max-w-md flex flex-col gap-gutter-xl my-auto py-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            X19 Cosmetics&#39;e Giriş Yap
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Kasa kontrollerine ve anlık stok defterine erişmek için personel bilgilerinizi girin.
+          </p>
+        </div>
+
+        <form id="pos-login-form" class="flex flex-col gap-gutter-lg" novalidate>
+          <!-- Kullanıcı Adı / E-posta -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">
+              Kullanıcı adı veya e-posta
+            </span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">mail</span>
+              <input id="staff-email" type="email" value="selin.yilmaz@x19cosmetics.com" placeholder="selin.yilmaz@x19cosmetics.com" inputmode="email" autocomplete="username" class="w-full pl-10 pr-gutter-md py-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- Şifre -->
+          <div class="flex flex-col gap-gutter-xs w-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="staff-password" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">
+                Şifre
+              </label>
+              <a href="#sifre-sifirla" class="font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Şifremi unuttum?</span>
+              </a>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">lock</span>
+              <input id="staff-password" type="password" value="••••••••••••" placeholder="Şifrenizi girin" autocomplete="current-password" class="w-full pl-10 pr-12 py-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+              <button type="button" id="toggle-password" aria-label="Şifreyi göster" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface absolute right-gutter-xs transition-colors duration-state-change">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Oturumu açık tut -->
+          <div class="flex items-center justify-between gap-gutter-md">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-secondary-container">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                8 saatlik vardiya boyunca oturumu açık tut
+              </span>
+            </label>
+          </div>
+
+          <!-- Giriş Butonu -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Giriş Yap</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </section>
+
+      <div class="w-full max-w-md flex items-center justify-center gap-gutter-xs pb-gutter-sm">
+        <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          2 adımlı personel e-posta doğrulaması ile korunmaktadır
+        </span>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 6 Haneli E-posta Doğrulama Kodu Penceresi -->
+  <div id="verification-modal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-scrim/35">
+    <div role="dialog" aria-modal="true" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-verify-title" aria-describedby="modal-verify-desc" class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mark_email_read</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="modal-verify-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              E-postanızı Doğrulayın
+            </h2>
+            <p id="modal-verify-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <span id="verify-target-email" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">selin.yilmaz@x19cosmetics.com</span> adresine gönderilen 6 haneli kodu girin
+            </p>
+          </div>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="close-modal-btn" aria-label="Doğrulama penceresini kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="otp-form" class="flex flex-col gap-gutter-lg" novalidate>
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="otp-digit-1" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">
+            6 haneli doğrulama kodu
+          </label>
+          <div class="grid grid-cols-6 gap-gutter-sm" role="group" aria-label="6 haneli e-posta doğrulama kodu">
+            <input id="otp-digit-1" type="text" inputmode="numeric" maxlength="1" value="4" aria-label="1. Hane" class="otp-input w-full h-14 text-center font-mono text-mono-lg tabular-nums rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+            <input id="otp-digit-2" type="text" inputmode="numeric" maxlength="1" value="8" aria-label="2. Hane" class="otp-input w-full h-14 text-center font-mono text-mono-lg tabular-nums rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+            <input id="otp-digit-3" type="text" inputmode="numeric" maxlength="1" value="2" aria-label="3. Hane" class="otp-input w-full h-14 text-center font-mono text-mono-lg tabular-nums rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+            <input id="otp-digit-4" type="text" inputmode="numeric" maxlength="1" value placeholder="·" aria-label="4. Hane" class="otp-input w-full h-14 text-center font-mono text-mono-lg tabular-nums rounded-md bg-light-surface-container-lowest border-2 border-light-primary text-light-on-surface placeholder:text-light-on-surface-variant ring-2 ring-light-secondary-container focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+            <input id="otp-digit-5" type="text" inputmode="numeric" maxlength="1" value placeholder="·" aria-label="5. Hane" class="otp-input w-full h-14 text-center font-mono text-mono-lg tabular-nums rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+            <input id="otp-digit-6" type="text" inputmode="numeric" maxlength="1" value placeholder="·" aria-label="6. Hane" class="otp-input w-full h-14 text-center font-mono text-mono-lg tabular-nums rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Kalan süre <span id="otp-timer" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">04:42</span>
+            </span>
+            <button type="button" id="resend-code-btn" class="font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Kodu tekrar gönder</span>
+            </button>
+          </div>
+          <p id="otp-feedback" role="status" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-tertiary"></p>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="back-to-signin-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Girişe dön</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg">Kodu Doğrula</span>
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modalBackdrop = document.getElementById('verification-modal-backdrop');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const backBtn = document.getElementById('back-to-signin-btn');
+      const openTrigger = document.getElementById('open-verify-trigger');
+      const loginForm = document.getElementById('pos-login-form');
+      const emailInput = document.getElementById('staff-email');
+      const targetEmail = document.getElementById('verify-target-email');
+      const passwordInput = document.getElementById('staff-password');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const otpInputs = Array.from(document.querySelectorAll('.otp-input'));
+      const otpForm = document.getElementById('otp-form');
+      const otpFeedback = document.getElementById('otp-feedback');
+      const resendBtn = document.getElementById('resend-code-btn');
+
+      function openModal() {
+        if (emailInput && emailInput.value.trim()) {
+          targetEmail.textContent = emailInput.value.trim();
+        }
+        modalBackdrop.hidden = false;
+        const firstEmpty = otpInputs.find(el => !el.value) || otpInputs[0];
+        if (firstEmpty) firstEmpty.focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.hidden = true;
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+      if (openTrigger) openTrigger.addEventListener('click', openModal);
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          openModal();
+        });
+      }
+
+      if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
+        togglePasswordBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Şifreyi gizle' : 'Şifreyi göster');
+        });
+      }
+
+      otpInputs.forEach(function (input, idx) {
+        input.addEventListener('input', function (e) {
+          const val = e.target.value.replace(/\D/g, '');
+          e.target.value = val.slice(-1);
+          if (e.target.value && idx < otpInputs.length - 1) {
+            otpInputs[idx + 1].focus();
+          }
+        });
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+            otpInputs[idx - 1].focus();
+          }
+        });
+
+        input.addEventListener('paste', function (e) {
+          const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          if (paste.length) {
+            e.preventDefault();
+            paste.split('').forEach(function (char, i) {
+              if (otpInputs[i]) otpInputs[i].value = char;
+            });
+            const nextIdx = Math.min(paste.length, otpInputs.length - 1);
+            otpInputs[nextIdx].focus();
+          }
+        });
+      });
+
+      if (resendBtn) {
+        resendBtn.addEventListener('click', function () {
+          otpFeedback.textContent = 'Yeni bir 6 haneli doğrulama kodu gönderildi.';
+          otpFeedback.className = 'font-body text-body-sm text-light-tertiary';
+          otpFeedback.hidden = false;
+        });
+      }
+
+      if (otpForm) {
+        otpForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const code = otpInputs.map(el => el.value).join('');
+          if (code.length < 6) {
+            otpFeedback.textContent = 'Lütfen e-postanızdaki 6 haneyi eksiksiz girin.';
+            otpFeedback.className = 'font-body text-body-sm text-light-error';
+            otpFeedback.hidden = false;
+            return;
+          }
+          otpFeedback.textContent = 'Kasa #04 doğrulandı. X19 Cosmetics açılıyor...';
+          otpFeedback.className = 'font-body text-body-sm text-light-tertiary';
+          otpFeedback.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
