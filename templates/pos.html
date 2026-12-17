@@ -176,12 +176,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col">
             <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">X19 Cosmetics</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nişantaşı · Kasa #04</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Merkez Şube · Kasa #01</span>
+            <span class="font-body text-body-sm italic text-light-primary">Güzelliğin 19 katı</span>
           </div>
         </div>
 
         <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
-          <a href= "/" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg">Ana Sayfa</span>
           </a>
@@ -207,14 +208,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm min-w-0">
           <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-            <span data-design-text-token="label-md" class="font-body text-label-md">SY</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">{{ session.get('ad_soyad', 'K')[0] }}</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Selin Yılmaz</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza Müdürü</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">{{ session.get('ad_soyad', '') }}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">{{ 'Mağaza Müdürü' if session.get('rol') == 'Mudur' else 'Kasiyer' }}</span>
           </div>
         </div>
-        <a href="../pos-login/POSLoginAndVerification.html" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+        <a href="/logout" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
         </a>
       </div>
@@ -229,7 +230,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Kasa / Satış
           </h1>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            Kasa #04 · Aktif Sepet #KASA-4822 · Katalog 2 dk önce senkronize edildi
+            Ürüne dokunarak sepete ekleyin, ödeme türünü seçip satışı tamamlayın
           </p>
         </div>
 
@@ -263,13 +264,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     {% for u in urunler %}
     <button type="button"
         data-id="{{ u.UrunID }}"
-        data-sku="{{ u.Barkod }}"
+        data-sku="{{ u.BarkodNo }}"
         data-name="{{ u.UrunAdi }}"
         data-brand="{{ u.MarkaAdi or '' }}"
         data-category="{{ u.KategoriAdi or '' }}"
         data-price="{{ u.SatisFiyati }}"
         data-stock="{{ u.StokMiktari }}"
-        onclick="addToCart({{ u.UrunID }}, '{{ u.UrunAdi | e }}', {{ u.SatisFiyati }}, {{ u.StokMiktari }})"
+        onclick="addToCart(this)"
         class="pos-product-card group text-left rounded-xl bg-light-surface-container-low border border-light-outline-variant/60 hover:border-light-primary hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
         <div>
             <div class="h-28 w-full bg-light-secondary-container/40 flex flex-col items-center justify-center p-3">
@@ -305,12 +306,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center gap-gutter-sm">
                 <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Sepet</h2>
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#KASA-4822</span>
+               
               </div>
-              <div class="inline-flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">loyalty</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Elif Demir · Sadakat Üyesi (-%10)</span>
-              </div>
+              
+                
+              
             </div>
             <button type="button" id="clear-cart-btn" class="font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
               <span data-design-text-token="label-md">Temizle</span>
@@ -323,13 +323,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Tutar Özeti -->
           <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
             <div class="flex items-center justify-between gap-gutter-md">
-              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ara Toplam</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ara Toplam (KDV hariç)</span>
               <span id="cart-subtotal" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₺4.900,00</span>
             </div>
-            <div class="flex items-center justify-between gap-gutter-md">
-              <span data-design-text-token="body-md" class="font-body text-body-md text-light-tertiary">Üye İndirimi (-%10)</span>
-              <span id="cart-discount" data-design-text-token="body-md" class="font-body text-body-md text-light-tertiary tabular-nums">-₺490,00</span>
-            </div>
+            
             <div class="flex items-center justify-between gap-gutter-md">
               <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">KDV (%20)</span>
               <span id="cart-tax" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₺882,00</span>
@@ -372,223 +369,202 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="2beaf0147b9201e0===../../images/product_lip_tint.jpg|||14264c47b2741090===../../images/cosmetic_editorial.jpg|||8a41293e528abc76===../../images/product_cheek_balm.jpg">
-    (function () {
-      const initialCart = [];
+  <script>
+  (function () {
+    let cart = [];
+    let selectedMethod = 'Kredi Kartı';
 
-      let cart = initialCart.map(function (item) { return Object.assign({}, item); });
-      window.completeSale = async function() {
-    if (!cart || cart.length === 0) {
-        alert("Sepet boş! Önce ürün ekleyin.");
-        return;
+    const cartList = document.getElementById('cart-items-list');
+    const subtotalEl = document.getElementById('cart-subtotal');
+    const taxEl = document.getElementById('cart-tax');
+    const totalEl = document.getElementById('cart-total');
+    const chargeLabel = document.getElementById('complete-sale-label');
+    const completeBtn = document.getElementById('complete-sale-btn');
+    const clearBtn = document.getElementById('clear-cart-btn');
+    const newSaleBtn = document.getElementById('new-sale-btn');
+    const statusBox = document.getElementById('checkout-status');
+    const statusText = document.getElementById('checkout-status-text');
+    const payMethodBtns = Array.from(document.querySelectorAll('.pay-method-btn'));
+    const cards = Array.from(document.querySelectorAll('.pos-product-card'));
+    const searchInput = document.getElementById('register-search');
+
+    function formatCurrency(val) {
+      return '₺' + val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-    try {
+
+    function escapeHtml(s) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(s).replace(/[&<>"']/g, function (c) { return map[c]; });
+    }
+
+    function renderCart() {
+      cartList.innerHTML = '';
+
+      if (cart.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'py-gutter-lg text-center';
+        empty.innerHTML = '<span class="font-body text-body-md text-light-on-surface-variant">Sepette ürün yok. Başlamak için bir ürüne dokunun.</span>';
+        cartList.appendChild(empty);
+      } else {
+        cart.forEach(function (item, idx) {
+          const li = document.createElement('li');
+          li.className = 'py-gutter-md flex items-center justify-between gap-gutter-md';
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<div class="w-12 h-12 rounded bg-light-secondary-container flex items-center justify-center shrink-0">' +
+                '<span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">inventory_2</span>' +
+              '</div>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span class="font-body text-title-md text-light-on-surface">' + escapeHtml(item.name) + '</span>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(item.shade) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-md shrink-0">' +
+              '<div class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-low">' +
+                '<button type="button" data-action="dec" data-idx="' + idx + '" aria-label="Adedi azalt" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>' +
+                '</button>' +
+                '<span class="font-mono text-mono-md text-light-on-surface px-gutter-xs tabular-nums">' + item.qty + '</span>' +
+                '<button type="button" data-action="inc" data-idx="' + idx + '" aria-label="Adedi artır" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>' +
+                '</button>' +
+              '</div>' +
+              '<span class="font-body text-title-md text-light-on-surface tabular-nums w-24 text-right">' + formatCurrency(item.price * item.qty) + '</span>' +
+            '</div>';
+          cartList.appendChild(li);
+        });
+      }
+
+      const total = cart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+      const subtotal = total / 1.2;
+      const tax = total - subtotal;
+
+      subtotalEl.textContent = formatCurrency(subtotal);
+      taxEl.textContent = formatCurrency(tax);
+      totalEl.textContent = formatCurrency(total);
+      chargeLabel.textContent = 'Satışı Tamamla · ' + formatCurrency(total);
+      completeBtn.disabled = cart.length === 0;
+      if (cart.length === 0) {
+        completeBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      } else {
+        completeBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    window.addToCart = function (btn) {
+      const id = Number(btn.dataset.id);
+      const stock = Number(btn.dataset.stock);
+      const existing = cart.find(function (item) { return item.id === id; });
+      if (existing) {
+        if (existing.qty >= stock) {
+          alert('Stokta yeterli ürün yok! Maksimum: ' + stock);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        if (stock <= 0) {
+          alert('Bu ürünün stoğu tükenmiş!');
+          return;
+        }
+        cart.push({
+          id: id,
+          name: btn.dataset.name,
+          shade: (btn.dataset.brand || 'Markasız') + ' · Stok: ' + stock,
+          price: Number(btn.dataset.price),
+          qty: 1,
+          maxStock: stock
+        });
+      }
+      statusBox.hidden = true;
+      renderCart();
+    };
+
+    window.completeSale = async function () {
+      if (cart.length === 0) {
+        alert('Sepet boş! Önce ürün ekleyin.');
+        return;
+      }
+      completeBtn.disabled = true;
+      try {
         const response = await fetch('/pos/checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                items: cart,
-                odemeTuru: selectedMethod || 'Kredi Kartı'
-            })
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: cart, odemeTuru: selectedMethod })
         });
         const result = await response.json();
         if (result.success) {
-            alert("Satış tamamlandı! Fiş No: " + result.fis_no);
-            cart = [];
-            if (typeof renderCart === 'function') renderCart();
-            window.location.reload();
-        } else {
-            alert("Hata: " + (result.message || "Satış kaydedilemedi."));
-        }
-    } catch (err) {
-        alert("Sunucu hatası: " + err.message);
-    }
-};
-      window.addToCart = function(id, name, price, stock) {
-    const existing = cart.find(item => item.id === id);
-    if (existing) {
-        if (existing.qty >= stock) {
-            alert("Stokta yeterli ürün yok! Maksimum: " + stock);
-            return;
-        }
-        existing.qty += 1;
-    } else {
-        if (stock <= 0) {
-            alert("Bu ürünün stoğu tükenmiş!");
-            return;
-        }
-        cart.push({
-            id: id,
-            sku: String(id),
-            name: name,
-            shade: 'Stok: ' + stock,
-            price: Number(price),
-            qty: 1,
-            maxStock: stock,
-            img: ''
-        });
-    }
-    if (typeof renderCart === 'function') renderCart();
-};
-      let selectedMethod = 'Kredi Kartı';
-
-      const cartList = document.getElementById('cart-items-list');
-      const subtotalEl = document.getElementById('cart-subtotal');
-      const discountEl = document.getElementById('cart-discount');
-      const taxEl = document.getElementById('cart-tax');
-      const totalEl = document.getElementById('cart-total');
-      const chargeLabel = document.getElementById('complete-sale-label');
-      const completeBtn = document.getElementById('complete-sale-btn');
-      const clearBtn = document.getElementById('clear-cart-btn');
-      const statusBox = document.getElementById('checkout-status');
-      const statusText = document.getElementById('checkout-status-text');
-      const payMethodBtns = Array.from(document.querySelectorAll('.pay-method-btn'));
-      const quickAddCards = Array.from(document.querySelectorAll('.quick-add-card'));
-      const searchInput = document.getElementById('register-search');
-
-      function formatCurrency(val) {
-        return '₺' + val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-
-      function renderCart() {
-        cartList.innerHTML = '';
-
-        if (cart.length === 0) {
-          const empty = document.createElement('li');
-          empty.className = 'py-gutter-lg text-center';
-          empty.innerHTML = '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sepette ürün yok. Başlamak için bir ürüne dokunun.</span>';
-          cartList.appendChild(empty);
-        } else {
-          cart.forEach(function (item, idx) {
-            const li = document.createElement('li');
-            li.className = 'py-gutter-md flex items-center justify-between gap-gutter-md';
-            li.innerHTML =
-              '<div class="flex items-center gap-gutter-md min-w-0">' +
-                '<img src="' + item.img + '" alt="' + item.name + '" class="w-12 h-12 rounded object-cover bg-light-surface-container-low shrink-0">' +
-                '<div class="flex flex-col min-w-0">' +
-                  '<span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">' + item.name + '</span>' +
-                  '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + item.shade + '</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="flex items-center gap-gutter-md shrink-0">' +
-                '<div class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-low">' +
-                  '<button type="button" data-action="dec" data-idx="' + idx + '" aria-label="Adedi azalt" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">' +
-                    '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>' +
-                  '</button>' +
-                  '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface px-gutter-xs tabular-nums">' + item.qty + '</span>' +
-                  '<button type="button" data-action="inc" data-idx="' + idx + '" aria-label="Adedi artır" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">' +
-                    '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>' +
-                  '</button>' +
-                '</div>' +
-                '<span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums w-24 text-right">' + formatCurrency(item.price * item.qty) + '</span>' +
-              '</div>';
-            cartList.appendChild(li);
-          });
-        }
-
-        const subtotal = cart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
-        const discount = subtotal * 0.10;
-        const taxable = subtotal - discount;
-        const tax = taxable * 0.20;
-        const total = taxable + tax;
-
-        subtotalEl.textContent = formatCurrency(subtotal);
-        discountEl.textContent = '-' + formatCurrency(discount);
-        taxEl.textContent = formatCurrency(tax);
-        totalEl.textContent = formatCurrency(total);
-        chargeLabel.textContent = 'Satışı Tamamla · ' + formatCurrency(total);
-        completeBtn.disabled = cart.length === 0;
-        if (cart.length === 0) {
-          completeBtn.classList.add('opacity-60', 'cursor-not-allowed');
-        } else {
-          completeBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-        }
-      }
-
-      cartList.addEventListener('click', function (e) {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-        const idx = parseInt(btn.dataset.idx, 10);
-        const action = btn.dataset.action;
-        if (action === 'inc') {
-          cart[idx].qty += 1;
-        } else if (action === 'dec') {
-          if (cart[idx].qty > 1) {
-            cart[idx].qty -= 1;
-          } else {
-            cart.splice(idx, 1);
-          }
-        }
-        statusBox.hidden = true;
-        renderCart();
-      });
-
-      quickAddCards.forEach(function (card) {
-        card.addEventListener('click', function () {
-          const sku = card.dataset.sku;
-          const existing = cart.find(function (item) { return item.sku === sku; });
-          if (existing) {
-            existing.qty += 1;
-          } else {
-            cart.push({
-              sku: sku,
-              name: card.dataset.name,
-              shade: card.dataset.shade,
-              price: parseFloat(card.dataset.price),
-              qty: 1,
-              img: card.dataset.img
-            });
-          }
-          statusBox.hidden = true;
-          renderCart();
-        });
-      });
-
-      payMethodBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          selectedMethod = btn.dataset.method;
-          payMethodBtns.forEach(function (b) {
-            const active = b === btn;
-            b.setAttribute('aria-checked', active ? 'true' : 'false');
-            if (active) {
-              b.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container');
-              b.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
-            } else {
-              b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
-              b.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container');
-            }
-          });
-        });
-      });
-
-      if (clearBtn) {
-        clearBtn.addEventListener('click', function () {
-          cart = [];
-          statusBox.hidden = true;
-          renderCart();
-        });
-      }
-
-      if (completeBtn) {
-        completeBtn.addEventListener('click', function () {
-          statusText.textContent = selectedMethod + ' ödemesi onaylandı · Fiş #KASA-4822 yazdırıldı';
+          statusText.textContent = selectedMethod + ' ödemesi alındı · Fiş No: ' + result.fis_no;
           statusBox.hidden = false;
-        });
+          cart = [];
+          renderCart();
+          setTimeout(function () { window.location.reload(); }, 1500);
+        } else {
+          alert('Hata: ' + (result.message || 'Satış kaydedilemedi.'));
+          renderCart();
+        }
+      } catch (err) {
+        alert('Sunucu hatası: ' + err.message);
+        renderCart();
       }
+    };
 
-      if (searchInput) {
-        searchInput.addEventListener('input', function (e) {
-          const query = e.target.value.trim().toLowerCase();
-          quickAddCards.forEach(function (card) {
-            const text = (card.dataset.name + ' ' + card.dataset.shade + ' ' + card.dataset.sku).toLowerCase();
-            card.hidden = query !== '' && !text.includes(query);
-          });
-        });
+    cartList.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.idx, 10);
+      if (btn.dataset.action === 'inc') {
+        if (cart[idx].qty < cart[idx].maxStock) {
+          cart[idx].qty += 1;
+        } else {
+          alert('Stokta yeterli ürün yok! Maksimum: ' + cart[idx].maxStock);
+        }
+      } else if (btn.dataset.action === 'dec') {
+        if (cart[idx].qty > 1) {
+          cart[idx].qty -= 1;
+        } else {
+          cart.splice(idx, 1);
+        }
       }
-
+      statusBox.hidden = true;
       renderCart();
-    })();
-  </script>
+    });
 
+    payMethodBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedMethod = btn.dataset.method;
+        payMethodBtns.forEach(function (b) {
+          const active = b === btn;
+          b.setAttribute('aria-checked', active ? 'true' : 'false');
+          if (active) {
+            b.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container');
+            b.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+          } else {
+            b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+            b.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container');
+          }
+        });
+      });
+    });
 
+    function clearCart() {
+      cart = [];
+      statusBox.hidden = true;
+      renderCart();
+    }
+    if (clearBtn) clearBtn.addEventListener('click', clearCart);
+    if (newSaleBtn) newSaleBtn.addEventListener('click', clearCart);
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function (e) {
+        const query = e.target.value.trim().toLowerCase();
+        cards.forEach(function (card) {
+          const text = (card.dataset.name + ' ' + card.dataset.brand + ' ' + card.dataset.sku).toLowerCase();
+          card.hidden = query !== '' && !text.includes(query);
+        });
+      });
+    }
+
+    renderCart();
+  })();
+</script>
 </body></html>

@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
+import hashlib
 from datetime import datetime
 from flask import jsonify
 import pyodbc
@@ -37,8 +38,9 @@ def login():
         """, (email,))
         user = cursor.fetchone()
         conn.close()
+        sifre_hash = hashlib.sha256(sifre.encode('utf-8')).hexdigest().upper()
 
-        if user and user.SifreHash == sifre:
+        if user and user.SifreHash.upper() == sifre_hash:
             session['kullanici_id'] = user.KullaniciID
             session['ad_soyad'] = f"{user.Ad} {user.Soyad}"
             session['rol'] = user.RolAdi
@@ -51,7 +53,69 @@ def login():
 
 @app.route('/dashboard')
 def dashboard():
-    return render_template('dashboard.html')
+    if 'kullanici_id' not in session:
+        return redirect(url_for('index'))
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT ISNULL(SUM(ToplamTutar), 0), COUNT(*) FROM Satislar")
+        toplam_satis, islem_sayisi = cursor.fetchone()
+
+        cursor.execute("SELECT ISNULL(SUM(NetKar), 0) FROM vw_SatisAnalizRaporu")
+        net_kar = cursor.fetchone()[0]
+
+        cursor.execute("SELECT COUNT(*) FROM Urunler WHERE AktifMi = 1")
+        toplam_urun = cursor.fetchone()[0]
+
+        cursor.execute("""
+            SELECT u.BarkodNo, u.UrunAdi, m.MarkaAdi, u.AlisFiyati, u.SatisFiyati,
+                   u.StokMiktari, u.SonKullanmaTarihi
+            FROM Urunler u
+            INNER JOIN Markalar m ON u.MarkaID = m.MarkaID
+            WHERE u.AktifMi = 1 AND u.StokMiktari <= u.KritikStokSeviyesi
+            ORDER BY u.StokMiktari ASC
+        """)
+        kritik_urunler = cursor.fetchall()
+
+        cursor.execute("""
+            SELECT COUNT(*) FROM Urunler
+            WHERE AktifMi = 1
+              AND SonKullanmaTarihi BETWEEN CAST(GETDATE() AS date)
+                                        AND DATEADD(day, 30, CAST(GETDATE() AS date))
+        """)
+        skt_yaklasan = cursor.fetchone()[0]
+
+        cursor.execute("""
+            SELECT TOP 1 UrunAdi FROM Urunler
+            WHERE AktifMi = 1 AND SonKullanmaTarihi >= CAST(GETDATE() AS date)
+            ORDER BY SonKullanmaTarihi ASC
+        """)
+        satir = cursor.fetchone()
+        siradaki_skt = satir[0] if satir else '-'
+
+        conn.close()
+
+        aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz',
+                 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+        gunler = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
+        simdi = datetime.now()
+        tarih_yazi = f"{simdi.day} {aylar[simdi.month - 1]} {gunler[simdi.weekday()]}"
+
+        return render_template(
+            'dashboard.html',
+            ad=session.get('ad_soyad', '').split(' ')[0],
+            tarih_yazi=tarih_yazi,
+            toplam_satis=toplam_satis,
+            islem_sayisi=islem_sayisi,
+            net_kar=net_kar,
+            toplam_urun=toplam_urun,
+            kritik_urunler=kritik_urunler,
+            skt_yaklasan=skt_yaklasan,
+            siradaki_skt=siradaki_skt
+        )
+    except Exception as e:
+        return f"Dashboard yüklenirken hata oluştu: {e}"
 
 @app.route('/products')
 def products():
@@ -276,8 +340,8 @@ def pos_checkout():
     # Geçerli ödeme türü kontrolü (SQL CHECK constraint ile uyumlu)
     if odeme_turu not in ('Nakit', 'Kredi Kartı', 'Havale/EFT'):
         odeme_turu = 'Kredi Kartı'
-        conn = None
-        
+
+    conn = None
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
@@ -309,7 +373,6 @@ def pos_checkout():
             
 
         conn.commit()
-        conn.close()
         return jsonify({'success': True, 'satis_id': satis_id, 'fis_no': fis_no})
 
     except Exception as e:
