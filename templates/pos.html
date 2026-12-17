@@ -198,10 +198,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
             <span data-design-text-token="label-lg">Satış Geçmişi</span>
           </a>
+          {% if session.get('rol') == 'Mudur' %}
           <a href="/staff" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
             <span data-design-text-token="label-lg">Personel</span>
           </a>
+          {% endif %}
         </nav>
       </div>
 

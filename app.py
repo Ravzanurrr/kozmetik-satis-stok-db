@@ -5,6 +5,25 @@ from flask import jsonify
 import pyodbc
 
 app = Flask(__name__)
+@app.before_request
+def erisim_kontrolu():
+    acik_sayfalar = ('index', 'login', 'logout', 'static')
+    if request.endpoint in acik_sayfalar or request.endpoint is None:
+        return
+
+    # Giriş yapmamış kimse içeri giremez
+    if 'kullanici_id' not in session:
+        return redirect(url_for('index'))
+
+    # Sadece müdürün girebildiği sayfalar
+    mudur_sayfalari = ('staff', 'add_product', 'edit_product', 'delete_product')
+    if request.endpoint in mudur_sayfalari and session.get('rol') != 'Mudur':
+        return (
+            "<h2>Bu sayfaya erişim yetkiniz yok.</h2>"
+            "<p>Bu işlem sadece mağaza müdürü tarafından yapılabilir.</p>"
+            "<a href='/dashboard'>Ana sayfaya dön</a>",
+            403
+        )
 @app.template_filter('tl')
 def tl_filter(value):
     sayi = float(value or 0)

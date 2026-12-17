@@ -181,41 +181,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
-         <a href="/dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface hover:bg-light-surface-container-high transition-colors"></a>
+                <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
+          <a href="/dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg">Ana Sayfa</span>
           </a>
-          <a href="/pos" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface hover:bg-light-surface-container-high transition-colors"></a>
+          <a href="/pos" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
             <span data-design-text-token="label-lg">Kasa / Satış</span>
           </a>
-          <a href="/products"aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+          <a href="/products" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">inventory_2</span>
             <span data-design-text-token="label-lg">Ürünler &amp; Stok</span>
           </a>
           <a href="/sales-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
             <span data-design-text-token="label-lg">Satış Geçmişi</span>
           </a>
+          {% if session.get('rol') == 'Mudur' %}
           <a href="/staff" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
             <span data-design-text-token="label-lg">Personel</span>
           </a>
+          {% endif %}
         </nav>
       </div>
 
       <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm min-w-0">
           <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-            <span data-design-text-token="label-md" class="font-body text-label-md">SY</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">{{ session.get('ad_soyad', 'K')[0] }}</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Selin Yılmaz</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza Müdürü</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">{{ session.get('ad_soyad', '') }}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">{{ 'Mağaza Müdürü' if session.get('rol') == 'Mudur' else 'Kasiyer' }}</span>
           </div>
         </div>
-        <a href="../pos-login/POSLoginAndVerification.html" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+        <a href="/logout" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
         </a>
       </div>
@@ -230,7 +232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Ürünler &amp; Stok
           </h1>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            {{ toplam_urun }} aktif ürün · {{ kritik_stok_sayisi }} kritik stok uyarısı . Katalog 2 dk önce senkronize edildi
+            {{ toplam_urun }} aktif ürün · {{ kritik_stok_sayisi }} kritik stok uyarısı . 
           </p>
         </div>
 
@@ -271,9 +273,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="visible-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
               {{ toplam_urun }} ürün gösteriliyor
             </span>
+            {% if session.get('rol') == 'Mudur' %}
             <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="add-product-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-state-change" onclick="document.getElementById('addProductModal').classList.remove('hidden')"> 
               <span data-design-text-token="label-md">+ Yeni Ürün Ekle</span>
             </button>
+            {% endif %}
           </div>
         </div>
 
@@ -341,6 +345,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         {{ u.SonKullanmaTarihi.strftime('%d.%m.%Y') if u.SonKullanmaTarihi else '-' }}
     </td>
     <td class="px-gutter-md py-gutter-md text-right">
+      {% if session.get('rol') == 'Mudur' %}
        <button type="button"
     onclick="openEditModal(
         '{{ u.UrunID }}',
@@ -364,6 +369,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         Sil
     </button>
 </form>
+{% endif %}
     </td>
 </tr>
 {% else %}
@@ -502,7 +508,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <label class="mb-1 block text-xs font-medium">Tedarikçi</label>
                     <select name="tedarikci_id" id="edit_tedarikci_id" required class="w-full rounded-lg border px-3 py-2 text-sm">
                         {% for t in tedarikciler %}
-                        <option value="{{ t.TedarikciID }}">{{ t.TedarikciAdi }}</option>
+                        <option value="{{ t.TedarikciID }}">{{ t.FirmaAdi }}</option>
                         {% endfor %}
                     </select>
                 </div>
