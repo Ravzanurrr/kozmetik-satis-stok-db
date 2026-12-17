@@ -238,7 +238,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-64">
             <span class="sr-only font-body text-label-md" data-design-text-token="label-md">Barkod veya ürün ara</span>
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
-            <input id="catalog-search" type="search" placeholder="Barkod, ürün veya sipariş ara..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
+            <input id="catalog-search" onkeyup="filterProducts()" type="search" placeholder="Barkod, ürün veya sipariş ara..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
           </label>
 
           <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
@@ -253,21 +253,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Kategori Filtreleri ve Yeni Ürün Ekle -->
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div role="group" aria-label="Kategoriye göre filtrele" class="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Tümü ({{ toplam_urun }})</span>
-            </button>
-            <button type="button" data-filter="lip-cheek" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Dudak &amp; Yanak</span>
-            </button>
-            <button type="button" data-filter="skincare" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Serum &amp; Bakım</span>
-            </button>
-            <button type="button" data-filter="complexion" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Ten Makyajı</span>
-            </button>
-            <button type="button" data-filter="low-stock" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Kritik Stok ({{ kritik_stok_sayisi }})</span>
-            </button>
+            <button type="button" data-filter="all" aria-pressed="true"
+        onclick="filterByCategory('all', this)"
+        class="filter-chip px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md transition-colors">
+        Tümü ({{ toplam_urun }})
+    </button>
+    {% for k in kategoriler %}
+    <button type="button" data-filter="{{ k.KategoriAdi | lower }}" aria-pressed="false"
+        onclick="filterByCategory('{{ k.KategoriAdi | lower }}', this)"
+        class="filter-chip px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-md transition-colors">
+        {{ k.KategoriAdi }}
+    </button>
+    {% endfor %}
           </div>
 
           <div class="flex items-center gap-gutter-md">
@@ -384,73 +381,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
   </div>
-
-  <script>
-    (function () {
-      const searchInput = document.getElementById('catalog-search');
-      const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
-      const tbody = document.getElementById('inventory-tbody');
-      const visibleCount = document.getElementById('visible-count');
-      let activeFilter = 'all';
-
-      function applyFilters() {
-        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-        const rows = Array.from(tbody.querySelectorAll('.inventory-row'));
-        let shown = 0;
-
-        rows.forEach(function (row) {
-          const matchesCategory =
-            activeFilter === 'all' ||
-            (activeFilter === 'low-stock' && row.dataset.lowStock === 'true') ||
-            row.dataset.category === activeFilter;
-
-          const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
-          const visible = matchesCategory && matchesSearch;
-          row.hidden = !visible;
-          if (visible) shown += 1;
-        });
-
-        if (visibleCount) {
-          visibleCount.textContent = shown + ' ürün gösteriliyor';
-        }
-      }
-
-      filterChips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          activeFilter = chip.dataset.filter || 'all';
-          filterChips.forEach(function (btn) {
-            const isActive = btn === chip;
-            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-            if (isActive) {
-              btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container');
-              btn.classList.add('bg-light-primary', 'text-light-on-primary');
-            } else {
-              btn.classList.remove('bg-light-primary', 'text-light-on-primary');
-              btn.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container');
-            }
-          });
-          applyFilters();
-        });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
-      }
-
-      if (tbody) {
-        tbody.addEventListener('click', function (e) {
-          const delBtn = e.target.closest('.delete-row-btn');
-          if (delBtn) {
-            const row = delBtn.closest('.inventory-row');
-            if (row) {
-              row.remove();
-              applyFilters();
-            }
-          }
-        });
-      }
-    })();
-  </script>
 
 <!-- Yeni Ürün Ekle Modal -->
 <div id="addProductModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
@@ -630,6 +560,37 @@ function openEditModal(id, barkod, urunAdi, kategoriId, markaId, tedarikciId, al
 
 function closeEditModal() {
     document.getElementById('editProductModal').classList.add('hidden');
+}
+let activeCategory = 'all';
+
+function filterByCategory(category, btn) {
+    activeCategory = category;
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-light-primary', 'text-light-on-primary');
+        chip.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+    });
+
+    btn.setAttribute('aria-pressed', 'true');
+    btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+    btn.classList.add('bg-light-primary', 'text-light-on-primary');
+
+    filterProducts();
+}
+
+function filterProducts() {
+    const query = document.getElementById('catalog-search').value.toLocaleLowerCase('tr-TR').trim();
+    const categoryQuery = activeCategory.toLocaleLowerCase('tr-TR').trim();
+    const rows = document.querySelectorAll('#inventory-tbody tr.inventory-row');
+
+    rows.forEach(row => {
+        const text = row.innerText.toLocaleLowerCase('tr-TR');
+        const matchesSearch = text.includes(query);
+        const matchesCategory = categoryQuery === 'all' || text.includes(categoryQuery);
+
+        row.style.display = (matchesSearch && matchesCategory) ? '' : 'none';
+    });
 }
 </script>
 </body></html>
