@@ -5,6 +5,10 @@ from flask import jsonify
 import pyodbc
 
 app = Flask(__name__)
+@app.template_filter('tl')
+def tl_filter(value):
+    sayi = float(value or 0)
+    return '₺' + f"{sayi:,.2f}".replace(',', 'X').replace('.', ',').replace('X', '.')
 app.secret_key = 'x19_cosmetics_gizli_anahtar'
 
 # MS SQL Server Bağlantı Ayarı
@@ -93,7 +97,13 @@ def dashboard():
         """)
         satir = cursor.fetchone()
         siradaki_skt = satir[0] if satir else '-'
-
+        cursor.execute("""
+            SELECT TOP 4 s.FisNo, s.SatisTarihi, s.ToplamTutar, s.OdemeTuru,
+                   (SELECT SUM(d.Adet) FROM SatisDetaylari d WHERE d.SatisID = s.SatisID) AS UrunAdedi
+            FROM Satislar s
+            ORDER BY s.SatisTarihi DESC, s.SatisID DESC
+        """)
+        son_satislar = cursor.fetchall()
         conn.close()
 
         aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz',
@@ -112,7 +122,8 @@ def dashboard():
             toplam_urun=toplam_urun,
             kritik_urunler=kritik_urunler,
             skt_yaklasan=skt_yaklasan,
-            siradaki_skt=siradaki_skt
+            siradaki_skt=siradaki_skt,
+            son_satislar=son_satislar
         )
     except Exception as e:
         return f"Dashboard yüklenirken hata oluştu: {e}"

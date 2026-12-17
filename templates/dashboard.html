@@ -207,11 +207,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm min-w-0">
           <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-            <span data-design-text-token="label-md" class="font-body text-label-md">SY</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">{{ session.get('ad_soyad', 'K')[0] }}</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Selin Yılmaz</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza Müdürü</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">{{ session.get('ad_soyad', '') }}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">{{ 'Mağaza Müdürü' if session.get('rol') == 'Mudur' else 'Kasiyer' }}</span>
           </div>
         </div>
         <a href="/logout" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
@@ -226,10 +226,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <header class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant bg-light-surface flex flex-wrap items-center justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs">
           <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
-            İyi günler, Selin
+            İyi günler, {{ad}}
           </h1>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            16 Aralık Çarşamba · Kasa #04 açık · Katalog 2 dk önce senkronize edildi
+            {{ tarih_yazi }} · Kasa #01 açık
           </p>
         </div>
 
@@ -249,57 +249,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <main class="p-gutter-xl flex flex-col gap-gutter-xl max-w-[1280px] w-full">
 
-        <!-- KPI Kartları -->
-        <section aria-label="Günlük mağaza özeti" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+                <!-- KPI Kartları -->
+        <section aria-label="Mağaza özeti" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Toplam Satış</span>
+              <span class="font-body text-label-md text-light-on-surface-variant">Toplam Satış</span>
               <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">payments</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₺168.717,50</span>
-              <div class="flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-[16px] text-light-tertiary" aria-hidden="true">trending_up</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-tertiary tabular-nums">Düne göre +%12,4</span>
-              </div>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">{{ toplam_satis | tl }}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">{{ islem_sayisi }} satış işlemi</span>
             </div>
           </article>
 
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Net Kâr</span>
+              <span class="font-body text-label-md text-light-on-surface-variant">Net Kâr</span>
               <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">shopping_bag</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₺62.425,00</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">64 işlem · Ort. ₺2.636,21</span>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">{{ net_kar | tl }}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Ort. satış: {{ ((toplam_satis / islem_sayisi) if islem_sayisi else 0) | tl }}</span>
             </div>
           </article>
 
           <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Kritik Stok Uyarıları</span>
+              <span class="font-body text-label-md text-light-on-surface-variant">Kritik Stok Uyarıları</span>
               <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">inventory_2</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">7</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">3 serum, 4 ruj alt sınırda</span>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">{{ kritik_urunler | length }}</span>
+              <span class="font-body text-body-sm text-light-primary">Alt sınırın altındaki ürünler</span>
             </div>
           </article>
 
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Yaklaşan SKT (30 gün)</span>
+              <span class="font-body text-label-md text-light-on-surface-variant">Yaklaşan SKT (30 gün)</span>
               <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">event_upcoming</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sıradaki: İpek Mat Pudra</span>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">{{ skt_yaklasan }}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Sıradaki: {{ siradaki_skt }}</span>
             </div>
           </article>
         </section>
 
         <!-- Kritik Stok Tablosu -->
+
         <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
           <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
@@ -307,7 +305,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza alt sınırının altındaki kozmetik ürünleri</p>
             </div>
             <a href="/products" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Tüm 184 ürünü gör</span>
+              <span data-design-text-token="label-md">Tüm {{ toplam_urun }} ürünü gör</span>
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
             </a>
           </header>
@@ -339,122 +337,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </th>
                 </tr>
               </thead>
-              <tbody id="low-stock-tbody" class="divide-y divide-light-outline-variant">
+                            <tbody id="low-stock-tbody" class="divide-y divide-light-outline-variant">
+                {% for u in kritik_urunler %}
                 <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
                   <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8691042001</span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ u.BarkodNo }}</span>
                   </td>
                   <td class="px-gutter-md py-gutter-md">
-                    <div class="flex flex-col">
-                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Kadife Gül Ruj</span>
-                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #04 · Gül Kurusu</span>
-                    </div>
+                    <span class="font-body text-title-md text-light-on-surface">{{ u.UrunAdi }}</span>
                   </td>
                   <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
+                    <span class="font-body text-body-md text-light-on-surface">{{ u.MarkaAdi }}</span>
                   </td>
                   <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺520,00</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums">{{ u.AlisFiyati | tl }}</span>
                   </td>
                   <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.190,00</span>
+                    <span class="font-body text-title-md text-light-on-surface tabular-nums">{{ u.SatisFiyati | tl }}</span>
                   </td>
                   <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-body text-label-md tabular-nums">
-                      2 adet
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full {{ 'bg-light-error-container text-light-on-error-container' if u.StokMiktari <= 3 else 'bg-light-secondary-container text-light-on-secondary-container' }} font-body text-label-md tabular-nums">
+                      {{ u.StokMiktari }} adet
                     </span>
                   </td>
                   <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">14.08.2027</span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ u.SonKullanmaTarihi.strftime('%d.%m.%Y') if u.SonKullanmaTarihi else '-' }}</span>
                   </td>
                 </tr>
-
-                <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8692088002</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <div class="flex flex-col">
-                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Hyalüronik Nem Serumu</span>
-                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">30ml · Damlalıklı</span>
-                    </div>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺1.050,00</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺2.380,00</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md tabular-nums">
-                      4 adet
-                    </span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">22.11.2027</span>
+                {% else %}
+                <tr>
+                  <td colspan="7" class="px-gutter-md py-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
+                    Kritik seviyede ürün yok.
                   </td>
                 </tr>
-
-                <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8693115003</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <div class="flex flex-col">
-                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">İpek Mat Pudra</span>
-                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #01 · Sıcak Fildişi</span>
-                    </div>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺710,00</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.610,00</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-body text-label-md tabular-nums">
-                      3 adet
-                    </span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">05.02.2027</span>
-                  </td>
-                </tr>
-
-                <tr class="stock-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8694019004</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <div class="flex flex-col">
-                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Aydınlatıcı Allık</span>
-                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #02 · Gül Şampanya</span>
-                    </div>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">X19 Cosmetics</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₺590,00</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.330,00</span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md tabular-nums">
-                      5 adet
-                    </span>
-                  </td>
-                  <td class="px-gutter-md py-gutter-md">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">19.06.2027</span>
-                  </td>
-                </tr>
+                {% endfor %}
               </tbody>
             </table>
           </div>
@@ -465,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Son Kasa İşlemleri</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kasa #04 anlık satış akışı</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">En son yapılan satışlar.</p>
             </div>
             <a href="/sales-history" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
               <span data-design-text-token="label-md">Tüm satışlar</span>
@@ -473,22 +389,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </a>
           </header>
 
-          <ul class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant">
+                   <ul class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant">
+            {% for s in son_satislar %}
             <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#KASA-4821</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 ürün · Ödeme Türü: Kredi Kartı · 11:58</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">{{ s.FisNo }}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">{{ s.UrunAdedi or 0 }} ürün · {{ s.OdemeTuru }} · {{ s.SatisTarihi.strftime('%d.%m.%Y %H:%M') }}</span>
               </div>
-              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺4.970,00</span>
+              <span class="font-body text-title-md text-light-on-surface tabular-nums">{{ s.ToplamTutar | tl }}</span>
             </li>
-
-            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#KASA-4820</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 ürün · Ödeme Türü: Nakit · 11:44</span>
-              </div>
-              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺2.397,50</span>
-            </li>
+            {% else %}
+            <li class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant">Henüz satış yapılmadı.</li>
+            {% endfor %}
           </ul>
         </section>
 
