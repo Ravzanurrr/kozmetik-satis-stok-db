@@ -74,9 +74,12 @@ def products():
             INNER JOIN Kategoriler k ON u.KategoriID = k.KategoriID
             INNER JOIN Markalar m ON u.MarkaID = m.MarkaID
             WHERE u.AktifMi = 1
-            ORDER BY u.UrunAdi
+            ORDER BY u.StokMiktari ASC
         """)
         urunler = cursor.fetchall()
+        # Gerçek sayaçları hesapla
+        toplam_urun = len(urunler)
+        kritik_stok_sayisi = sum(1 for u in urunler if u.StokMiktari <= u.KritikStokSeviyesi)
 
         # Form açılır menüleri (dropdown) için listeleri çek
         cursor.execute("SELECT KategoriID, KategoriAdi FROM Kategoriler ORDER BY KategoriAdi")
@@ -87,14 +90,17 @@ def products():
 
         cursor.execute("SELECT TedarikciID, FirmaAdi FROM Tedarikciler ORDER BY FirmaAdi")
         tedarikciler = cursor.fetchall()
-
+        toplam_urun = len(urunler)
+        kritik_stok_sayisi = sum(1 for u in urunler if u.StokMiktari <= u.KritikStokSeviyesi)
         conn.close()
         return render_template(
             'products.html',
             urunler=urunler,
             kategoriler=kategoriler,
             markalar=markalar,
-            tedarikciler=tedarikciler
+            tedarikciler=tedarikciler,
+            toplam_urun=toplam_urun,
+            kritik_stok_sayisi=kritik_stok_sayisi
         )
     except Exception as e:
         return f"Ürünler çekilirken hata oluştu: {e}"

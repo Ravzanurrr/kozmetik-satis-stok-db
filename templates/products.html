@@ -229,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Ürünler &amp; Stok
           </h1>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            184 aktif ürün · 7 kritik stok uyarısı · Katalog 2 dk önce senkronize edildi
+            {{ toplam_urun }} aktif ürün · {{ kritik_stok_sayisi }} kritik stok uyarısı . Katalog 2 dk önce senkronize edildi
           </p>
         </div>
 
@@ -253,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div role="group" aria-label="Kategoriye göre filtrele" class="flex flex-wrap items-center gap-gutter-sm">
             <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Tümü (8)</span>
+              <span data-design-text-token="label-md">Tümü ({{ toplam_urun }})</span>
             </button>
             <button type="button" data-filter="lip-cheek" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md transition-colors duration-state-change">
               <span data-design-text-token="label-md">Dudak &amp; Yanak</span>
@@ -265,13 +265,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md">Ten Makyajı</span>
             </button>
             <button type="button" data-filter="low-stock" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Kritik Stok (4)</span>
+              <span data-design-text-token="label-md">Kritik Stok ({{ kritik_stok_sayisi }})</span>
             </button>
           </div>
 
           <div class="flex items-center gap-gutter-md">
             <span id="visible-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-              8 ürün gösteriliyor
+              {{ toplam_urun }} ürün gösteriliyor
             </span>
             <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="add-product-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-state-change" onclick="document.getElementById('addProductModal').classList.remove('hidden')"> 
               <span data-design-text-token="label-md">+ Yeni Ürün Ekle</span>
