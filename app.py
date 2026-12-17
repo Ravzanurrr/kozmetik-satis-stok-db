@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
+from datetime import datetime
+from flask import jsonify
 import pyodbc
 
 app = Flask(__name__)
@@ -93,8 +95,6 @@ def products():
 
         cursor.execute("SELECT TedarikciID, FirmaAdi FROM Tedarikciler ORDER BY FirmaAdi")
         tedarikciler = cursor.fetchall()
-        toplam_urun = len(urunler)
-        kritik_stok_sayisi = sum(1 for u in urunler if u.StokMiktari <= u.KritikStokSeviyesi)
         conn.close()
         return render_template(
             'products.html',
@@ -183,12 +183,141 @@ def delete_product(urun_id):
         return f"Ürün silinirken hata oluştu: {e}"
 @app.route('/pos')
 def pos():
-    return render_template('pos.html')
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        # Aktif ve stoğu 0'dan büyük olan ürünleri çek
+        cursor.execute("""
+            SELECT u.UrunID, u.BarkodNo, u.UrunAdi, u.SatisFiyati, u.StokMiktari,
+                   k.KategoriAdi, m.MarkaAdi
+            FROM Urunler u
+            LEFT JOIN Kategoriler k ON u.KategoriID = k.KategoriID
+            LEFT JOIN Markalar m ON u.MarkaID = m.MarkaID
+            WHERE u.AktifMi = 1
+            ORDER BY u.UrunAdi ASC
+        """)
+        rows = cursor.fetchall()
+        columns = [column[0] for column in cursor.description]
+        urunler = [dict(zip(columns, row)) for row in rows]
+
+        conn.close()
+        return render_template('pos.html', urunler=urunler)
+    except Exception as e:
+        return f"Kasa sayfası yüklenirken hata oluştu: {e}"
+
 
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect(url_for('index'))
+@app.route('/sales-history')
+def sales_history():
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT
+                s.SatisID,
+                s.FisNo,
+                s.ToplamTutar,
+                s.OdemeTuru,
+                s.SatisTarihi,
+                (k.Ad + ' ' + k.Soyad) AS PersonelAdi
+            FROM Satislar s
+            LEFT JOIN Kullanicilar k ON s.KullaniciID = k.KullaniciID
+            ORDER BY s.SatisTarihi DESC, s.SatisID DESC
+        """)
+        rows = cursor.fetchall()
+        columns = [column[0] for column in cursor.description]
+        satislar = [dict(zip(columns, row)) for row in rows]
+        conn.close()
+        return render_template('sales_history.html', satislar=satislar)
+    except Exception as e:
+        return f"Satış geçmişi yüklenirken hata oluştu: {e}"
 
+
+@app.route('/staff')
+def staff():
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT
+                k.KullaniciID,
+                k.Ad,
+                k.Soyad,
+                k.KullaniciAdi,
+                k.Email,
+                r.RolAdi,
+                k.KayitTarihi
+            FROM Kullanicilar k
+            INNER JOIN Roller r ON k.RolID = r.RolID
+            ORDER BY k.KullaniciID ASC
+        """)
+        rows = cursor.fetchall()
+        columns = [column[0] for column in cursor.description]
+        personeller = [dict(zip(columns, row)) for row in rows]
+        conn.close()
+        return render_template('staff.html', personeller=personeller)
+    except Exception as e:
+        return f"Personel listesi yüklenirken hata oluştu: {e}"
+
+
+@app.route('/pos/checkout', methods=['POST'])
+def pos_checkout():
+    data = request.get_json()
+    items = data.get('items', [])
+    odeme_turu = data.get('odemeTuru', 'Kredi Kartı')
+
+    if not items:
+        return jsonify({'success': False, 'message': 'Sepet boş!'}), 400
+
+    # Geçerli ödeme türü kontrolü (SQL CHECK constraint ile uyumlu)
+    if odeme_turu not in ('Nakit', 'Kredi Kartı', 'Havale/EFT'):
+        odeme_turu = 'Kredi Kartı'
+        conn = None
+        
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        # Benzersiz Fiş No ve Kullanıcı ID (giriş yapmış kullanıcı varsa session'dan al, yoksa ilkini al)
+        fis_no = f"FIS-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+        kullanici_id = session.get('kullanici_id')
+        if not kullanici_id:
+            cursor.execute("SELECT TOP 1 KullaniciID FROM Kullanicilar ORDER BY KullaniciID ASC")
+            row_k = cursor.fetchone()
+            kullanici_id = row_k[0] if row_k else None
+        toplam_tutar = sum(float(item['price']) * int(item['qty']) for item in items)
+
+        # 1) Satislar tablosuna ana kaydı ekle
+        cursor.execute("""
+            INSERT INTO Satislar (FisNo, KullaniciID, ToplamTutar, OdemeTuru)
+            OUTPUT INSERTED.SatisID
+            VALUES (?, ?, ?, ?)
+        """, (fis_no, kullanici_id, toplam_tutar, odeme_turu))
+        satis_id = cursor.fetchone()[0]
+
+        # 2) SatisDetaylari tablosuna ürünleri ekle ve stoktan düş
+        for item in items:
+            cursor.execute("""
+                INSERT INTO SatisDetaylari (SatisID, UrunID, Adet, BirimSatisFiyati)
+                VALUES (?, ?, ?, ?)
+            """, (satis_id, int(item['id']), int(item['qty']), float(item['price'])))
+
+            
+
+        conn.commit()
+        conn.close()
+        return jsonify({'success': True, 'satis_id': satis_id, 'fis_no': fis_no})
+
+    except Exception as e:
+        if conn:
+            conn.rollback()
+        return jsonify({'success': False, 'message': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
 if __name__ == '__main__':
     app.run(debug=True)

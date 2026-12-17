@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Personel - X19 Cosmetics</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f8f5f6; color: #222; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .nav-links a { margin-right: 12px; text-decoration: none; color: #6b2737; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
+    th { background: #6b2737; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h2>Personel Listesi</h2>
+    <div class="nav-links">
+      <a href="/dashboard">Ana Sayfa</a>
+      <a href="/pos">Kasa / Satış</a>
+      <a href="/products">Ürünler &amp; Stok</a>
+      <a href="/sales-history">Satış Geçmişi</a>
+      <a href="/staff">Personel</a>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ad Soyad</th>
+        <th>Kullanıcı Adı</th>
+        <th>E-posta</th>
+        <th>Rol</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in personeller %}
+      <tr>
+        <td>{{ p.KullaniciID }}</td>
+        <td>{{ p.Ad }} {{ p.Soyad }}</td>
+        <td>{{ p.KullaniciAdi }}</td>
+        <td>{{ p.Email }}</td>
+        <td>{{ p.RolAdi }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="5">Kayıtlı personel bulunmuyor.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

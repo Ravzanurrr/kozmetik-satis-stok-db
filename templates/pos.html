@@ -181,23 +181,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
-          <a href="../pos-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href= "/" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg">Ana Sayfa</span>
           </a>
-          <a href="#kasa-satis" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-colors duration-state-change">
+          <a href="/pos" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">point_of_sale</span>
             <span data-design-text-token="label-lg">Kasa / Satış</span>
           </a>
-          <a href="../pos-inventory/InventoryGrid.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/products" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
             <span data-design-text-token="label-lg">Ürünler &amp; Stok</span>
           </a>
-          <a href="#satis-gecmisi" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/sales-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
             <span data-design-text-token="label-lg">Satış Geçmişi</span>
           </a>
-          <a href="#personel" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/staff" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
             <span data-design-text-token="label-lg">Personel</span>
           </a>
@@ -259,106 +259,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sepete eklemek için ürüne dokunun</span>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
-
-            <button type="button" data-sku="8691042001" data-name="Kadife Gül Ruj" data-shade="Ton #04 · Gül Kurusu" data-price="1190.00" data-img="../../images/product_lip_tint.jpg" class="quick-add-card text-left h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9X_szDbSDZc9IjMhWohor4eSo4M_EWgYd4j7dRPJMmEcKA9rSqLQr6Nhkh1BZbwSD2Xr2-tUQ0BtadDL5Ph2TrYbH27qeRs14m40PD8ScbusT54qW4LItQmfatph6TtBSjKmeqYHGzX_D409wDOQufhanqJ8X-904kSxTD_mj-HTRClxs7yTA5zgGwYW7hxjINmuZy8ELojoYow92Fje7PoTerCoElR-XEg_tf_z6g4rTbnfp22VXufI" alt="Kadife Gül Ruj" class="w-full h-32 object-cover bg-light-surface-container-low">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Kadife Gül Ruj</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #04 · Gül Kurusu</span>
-                </div>
-              </div>
-              <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm w-full">
-                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.190,00</span>
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+    {% for u in urunler %}
+    <button type="button"
+        data-id="{{ u.UrunID }}"
+        data-sku="{{ u.Barkod }}"
+        data-name="{{ u.UrunAdi }}"
+        data-brand="{{ u.MarkaAdi or '' }}"
+        data-category="{{ u.KategoriAdi or '' }}"
+        data-price="{{ u.SatisFiyati }}"
+        data-stock="{{ u.StokMiktari }}"
+        onclick="addToCart({{ u.UrunID }}, '{{ u.UrunAdi | e }}', {{ u.SatisFiyati }}, {{ u.StokMiktari }})"
+        class="pos-product-card group text-left rounded-xl bg-light-surface-container-low border border-light-outline-variant/60 hover:border-light-primary hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+        <div>
+            <div class="h-28 w-full bg-light-secondary-container/40 flex flex-col items-center justify-center p-3">
+                <span class="material-symbols-outlined text-3xl text-light-primary/70">inventory_2</span>
+                <span class="mt-1 text-[11px] font-medium text-light-on-surface-variant">{{ u.KategoriAdi or 'Genel' }}</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-body text-title-md text-light-on-surface line-clamp-1">{{ u.UrunAdi }}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">
+                    {{ u.MarkaAdi or 'Markasız' }} · Stok: {{ u.StokMiktari }}
                 </span>
-              </div>
-            </button>
-
-            <button type="button" data-sku="8692088002" data-name="Hyalüronik Nem Serumu" data-shade="30ml · Damlalıklı" data-price="2380.00" data-img="../../images/cosmetic_editorial.jpg" class="quick-add-card text-left h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdAeELjj6kBvDNYtH4Ow17WRgw0_ZpP4MRIyI6kcqSccsN7Be23MiYQviqAqwipMn2KbpNL3FfyCOjEFIwC25UppwT_feIaBANYnm8k3zMpSH5xLHYLzNCkSADfuOJtmR1nIGkkkDkSTtch07g2krnqg2iiXj5odjasoWeWFBIWXFcG-IBazQR8ojdgZbLIHTI_RD6AF_SV9Q_gOt0aOI7FZhxtBqSFN_g3QNoaExTM5vDCxeP4WG0L0IZhQ" alt="Hyalüronik Nem Serumu" class="w-full h-32 object-cover bg-light-surface-container-low">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Hyalüronik Nem Serumu</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">30ml · Damlalıklı</span>
-                </div>
-              </div>
-              <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm w-full">
-                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺2.380,00</span>
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
-                </span>
-              </div>
-            </button>
-
-            <button type="button" data-sku="8694019004" data-name="Aydınlatıcı Allık" data-shade="Ton #02 · Gül Şampanya" data-price="1330.00" data-img="../../images/product_cheek_balm.jpg" class="quick-add-card text-left h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrClS031A07xSGvd5FWFYsTvqS6bL5hI3WEN9tZXqI4tiPT2mxIq3iqHpyeCYhs1WKnhvjkmyvD4gJgtozLRKhcr4XM_TfZx5kgMOwbmaWAtu3WKCu3hwfAhbD49_ASLjdDt-TwD7iO5oArgz4dyLUAwnHwo7z4G6dyFsU-160oFR1fBZOsd_uzJuAAadyLxirGAfdCzP3ATlo-rZuObFS86xwRP01-8rdsFHGR9lQeqb2OOKP5LokNvgWsIkfA" alt="Aydınlatıcı Allık" class="w-full h-32 object-cover bg-light-surface-container-low">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Aydınlatıcı Allık</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #02 · Gül Şampanya</span>
-                </div>
-              </div>
-              <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm w-full">
-                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.330,00</span>
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
-                </span>
-              </div>
-            </button>
-
-            <button type="button" data-sku="8693115003" data-name="İpek Mat Pudra" data-shade="Ton #01 · Sıcak Fildişi" data-price="1610.00" data-img="../../images/product_powder_compact.jpg" class="quick-add-card text-left h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDb4o5vwAzjDqO75BIkr2g0mXLUoSOHLI9YteHxDdUwqQmPgPflB-m4cMH5tsgzSAc8JTmJqOoxZy4doAvPZgJ9LlI83i5YAon-hN7HHaUXBFwaLlvCBCaf5mQk_qmF3tfdLbuLHg57lWb_skpd7exbHc367Bhs50cQ9DLPoa_Y1R6IZzAWDJMa3UzW4m9cdK5O6Xle7nweqaHWe05EoVlSkUDWSH5jbUp_trkGN-nnt5zeLJRYsAyBqbUwH47q8cOe" alt="İpek Mat Pudra" class="w-full h-32 object-cover bg-light-surface-container-low">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">İpek Mat Pudra</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #01 · Sıcak Fildişi</span>
-                </div>
-              </div>
-              <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm w-full">
-                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.610,00</span>
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
-                </span>
-              </div>
-            </button>
-
-            <button type="button" data-sku="8692104005" data-name="Peptit Göz Serumu" data-shade="15ml · Serinletici Başlık" data-price="1890.00" data-img="../../images/product_eye_elixir.jpg" class="quick-add-card text-left h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgkY-anAXeSD7afz3sYMgI6DRYa34JZZD4qbyjunbNusIQPynGOZHhI1pnLen3dmPIeY0fC3qdMBwZmSV89HFr0MASYnesl7lIU7SqyPU2_eRrNowKu0Lmt5UvqnyinQKchX4p6exwjGZyr3AmKZ3SRCuyT97GslrPNR2ZFljhyEMxi03XwlxEQR1TXRydKdZFrgMOuU2e0S-_Zejd7fr8oZLk3tzwowmUHPMhXNIsH536b72FsdgXeswpePY" alt="Peptit Göz Serumu" class="w-full h-32 object-cover bg-light-surface-container-low">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Peptit Göz Serumu</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">15ml · Serinletici Başlık</span>
-                </div>
-              </div>
-              <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm w-full">
-                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺1.890,00</span>
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
-                </span>
-              </div>
-            </button>
-
-            <button type="button" data-sku="8691089006" data-name="Gül Özlü Dudak Yağı" data-shade="Ton #01 · Şeffaf Pembe" data-price="980.00" data-img="../../images/product_lip_tint.jpg" class="quick-add-card text-left h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9X_szDbSDZc9IjMhWohor4eSo4M_EWgYd4j7dRPJMmEcKA9rSqLQr6Nhkh1BZbwSD2Xr2-tUQ0BtadDL5Ph2TrYbH27qeRs14m40PD8ScbusT54qW4LItQmfatph6TtBSjKmeqYHGzX_D409wDOQufhanqJ8X-904kSxTD_mj-HTRClxs7yTA5zgGwYW7hxjINmuZy8ELojoYow92Fje7PoTerCoElR-XEg_tf_z6g4rTbnfp22VXufI" alt="Gül Özlü Dudak Yağı" class="w-full h-32 object-cover bg-light-surface-container-low">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Gül Özlü Dudak Yağı</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ton #01 · Şeffaf Pembe</span>
-                </div>
-              </div>
-              <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm w-full">
-                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">₺980,00</span>
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
-                </span>
-              </div>
-            </button>
-
-          </div>
+            </div>
+        </div>
+        <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm w-full">
+            <span class="font-body text-title-md text-light-on-surface tabular-nums">₺{{ "%.2f"|format(u.SatisFiyati) }}</span>
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+            </span>
+        </div>
+    </button>
+    {% else %}
+    <div class="col-span-full p-6 text-center text-light-on-surface-variant">
+        Veritabanında aktif ürün bulunamadı.
+    </div>
+    {% endfor %}
+</div>
         </section>
 
         <!-- Sağ Sütun: Aktif Sepet ve Ödeme -->
@@ -423,7 +360,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="checkout-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-tertiary">Ödeme onaylandı · Fiş #KASA-4822 yazdırıldı</span>
           </div>
 
-          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="complete-sale-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <button data-component-id="button-primary" onclick="completeSale()" data-component-type="button" data-component-variant="primary" type="button" id="complete-sale-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
             <span id="complete-sale-label" data-design-text-token="label-lg">Satışı Tamamla · ₺5.292,00</span>
           </button>
@@ -437,13 +374,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script data-stitch-original-script="2beaf0147b9201e0===../../images/product_lip_tint.jpg|||14264c47b2741090===../../images/cosmetic_editorial.jpg|||8a41293e528abc76===../../images/product_cheek_balm.jpg">
     (function () {
-      const initialCart = [
-        { sku: '8691042001', name: 'Kadife Gül Ruj', shade: 'Ton #04 · Gül Kurusu', price: 1190.00, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrD9X_szDbSDZc9IjMhWohor4eSo4M_EWgYd4j7dRPJMmEcKA9rSqLQr6Nhkh1BZbwSD2Xr2-tUQ0BtadDL5Ph2TrYbH27qeRs14m40PD8ScbusT54qW4LItQmfatph6TtBSjKmeqYHGzX_D409wDOQufhanqJ8X-904kSxTD_mj-HTRClxs7yTA5zgGwYW7hxjINmuZy8ELojoYow92Fje7PoTerCoElR-XEg_tf_z6g4rTbnfp22VXufI' },
-        { sku: '8692088002', name: 'Hyalüronik Nem Serumu', shade: '30ml · Damlalıklı', price: 2380.00, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCdAeELjj6kBvDNYtH4Ow17WRgw0_ZpP4MRIyI6kcqSccsN7Be23MiYQviqAqwipMn2KbpNL3FfyCOjEFIwC25UppwT_feIaBANYnm8k3zMpSH5xLHYLzNCkSADfuOJtmR1nIGkkkDkSTtch07g2krnqg2iiXj5odjasoWeWFBIWXFcG-IBazQR8ojdgZbLIHTI_RD6AF_SV9Q_gOt0aOI7FZhxtBqSFN_g3QNoaExTM5vDCxeP4WG0L0IZhQ' },
-        { sku: '8694019004', name: 'Aydınlatıcı Allık', shade: 'Ton #02 · Gül Şampanya', price: 1330.00, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClS031A07xSGvd5FWFYsTvqS6bL5hI3WEN9tZXqI4tiPT2mxIq3iqHpyeCYhs1WKnhvjkmyvD4gJgtozLRKhcr4XM_TfZx5kgMOwbmaWAtu3WKCu3hwfAhbD49_ASLjdDt-TwD7iO5oArgz4dyLUAwnHwo7z4G6dyFsU-160oFR1fBZOsd_uzJuAAadyLxirGAfdCzP3ATlo-rZuObFS86xwRP01-8rdsFHGR9lQeqb2OOKP5LokNvgWsIkfA' }
-      ];
+      const initialCart = [];
 
       let cart = initialCart.map(function (item) { return Object.assign({}, item); });
+      window.completeSale = async function() {
+    if (!cart || cart.length === 0) {
+        alert("Sepet boş! Önce ürün ekleyin.");
+        return;
+    }
+    try {
+        const response = await fetch('/pos/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                items: cart,
+                odemeTuru: selectedMethod || 'Kredi Kartı'
+            })
+        });
+        const result = await response.json();
+        if (result.success) {
+            alert("Satış tamamlandı! Fiş No: " + result.fis_no);
+            cart = [];
+            if (typeof renderCart === 'function') renderCart();
+            window.location.reload();
+        } else {
+            alert("Hata: " + (result.message || "Satış kaydedilemedi."));
+        }
+    } catch (err) {
+        alert("Sunucu hatası: " + err.message);
+    }
+};
+      window.addToCart = function(id, name, price, stock) {
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        if (existing.qty >= stock) {
+            alert("Stokta yeterli ürün yok! Maksimum: " + stock);
+            return;
+        }
+        existing.qty += 1;
+    } else {
+        if (stock <= 0) {
+            alert("Bu ürünün stoğu tükenmiş!");
+            return;
+        }
+        cart.push({
+            id: id,
+            sku: String(id),
+            name: name,
+            shade: 'Stok: ' + stock,
+            price: Number(price),
+            qty: 1,
+            maxStock: stock,
+            img: ''
+        });
+    }
+    if (typeof renderCart === 'function') renderCart();
+};
       let selectedMethod = 'Kredi Kartı';
 
       const cartList = document.getElementById('cart-items-list');

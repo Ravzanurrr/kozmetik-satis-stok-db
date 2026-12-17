@@ -176,28 +176,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col">
             <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">X19 Cosmetics</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nişantaşı · Kasa #04</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Merkez Şube · Kasa #01 · Güzelliğin 19 katı</span>
           </div>
         </div>
 
         <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
-          <a href="#ana-sayfa" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-colors duration-state-change">
+          <a href="/dashboard" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg">Ana Sayfa</span>
           </a>
-          <a href="../pos-register/POSRegisterCheckout.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/pos" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
             <span data-design-text-token="label-lg">Kasa / Satış</span>
           </a>
-          <a href="../pos-inventory/InventoryGrid.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/products" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
             <span data-design-text-token="label-lg">Ürünler &amp; Stok</span>
           </a>
-          <a href="#satis-gecmisi" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/sales-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
             <span data-design-text-token="label-lg">Satış Geçmişi</span>
           </a>
-          <a href="#personel" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <a href="/staff" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
             <span data-design-text-token="label-lg">Personel</span>
           </a>
@@ -214,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza Müdürü</span>
           </div>
         </div>
-        <a href="../pos-login/POSLoginAndVerification.html" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+        <a href="/logout" aria-label="Oturumu kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
         </a>
       </div>
@@ -240,10 +240,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="dashboard-search" type="search" placeholder="Barkod, ürün veya sipariş ara..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none transition-colors duration-state-change">
           </label>
 
-          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="/pos" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">point_of_sale</span>
             <span data-design-text-token="label-lg">Yeni Satış</span>
-          </button>
+          </a>
         </div>
       </header>
 
@@ -306,7 +306,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Kritik Stok Uyarıları</h2>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mağaza alt sınırının altındaki kozmetik ürünleri</p>
             </div>
-            <a href="../pos-inventory/InventoryGrid.html" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+            <a href="/products" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
               <span data-design-text-token="label-md">Tüm 184 ürünü gör</span>
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
             </a>
@@ -467,7 +467,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Son Kasa İşlemleri</h2>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kasa #04 anlık satış akışı</p>
             </div>
-            <a href="#satis-gecmisi" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+            <a href="/sales-history" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
               <span data-design-text-token="label-md">Tüm satışlar</span>
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
             </a>
