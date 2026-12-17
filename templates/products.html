@@ -583,14 +583,22 @@ function filterProducts() {
     const query = document.getElementById('catalog-search').value.toLocaleLowerCase('tr-TR').trim();
     const categoryQuery = activeCategory.toLocaleLowerCase('tr-TR').trim();
     const rows = document.querySelectorAll('#inventory-tbody tr.inventory-row');
+    let visible = 0;
 
     rows.forEach(row => {
         const text = row.innerText.toLocaleLowerCase('tr-TR');
         const matchesSearch = text.includes(query);
         const matchesCategory = categoryQuery === 'all' || text.includes(categoryQuery);
+        const isVisible = matchesSearch && matchesCategory;
 
-        row.style.display = (matchesSearch && matchesCategory) ? '' : 'none';
+        row.style.display = isVisible ? '' : 'none';
+        if (isVisible) visible++;
     });
+
+    const countEl = document.getElementById('visible-count');
+    if (countEl) {
+        countEl.textContent = visible + ' ürün gösteriliyor';
+    }
 }
 </script>
 </body></html>
