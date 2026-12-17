@@ -176,7 +176,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col">
             <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">X19 Cosmetics</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nişantaşı · Kasa #04</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Merkez Şube · Kasa #01
+<p class="text-xs text-light-on-surface-variant italic">Güzelliğin 19 katı</p></span>
           </div>
         </div>
 
@@ -343,7 +344,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         {{ u.SonKullanmaTarihi.strftime('%d.%m.%Y') if u.SonKullanmaTarihi else '-' }}
     </td>
     <td class="px-gutter-md py-gutter-md text-right">
-        <button class="text-sm text-light-primary hover:underline">Düzenle</button>
+       <button type="button"
+    onclick="openEditModal(
+        '{{ u.UrunID }}',
+        '{{ u.BarkodNo }}',
+        '{{ u.UrunAdi }}',
+        '{{ u.KategoriID }}',
+        '{{ u.MarkaID }}',
+        '{{ u.TedarikciID }}',
+        '{{ u.AlisFiyati }}',
+        '{{ u.SatisFiyati }}',
+        '{{ u.StokMiktari }}',
+        '{{ u.KritikStokSeviyesi }}',
+        '{{ u.SonKullanmaTarihi.strftime('%Y-%m-%d') if u.SonKullanmaTarihi else '' }}'
+    )"
+    class="text-sm font-medium text-light-primary hover:underline">
+    Düzenle
+    </button>
+    <form action="/products/delete/{{ u.UrunID }}" method="POST" class="inline ml-2"
+      onsubmit="return confirm('Bu ürünü silmek istediğinize emin misiniz?');">
+    <button type="submit" class="text-sm font-medium text-red-600 hover:underline">
+        Sil
+    </button>
+</form>
     </td>
 </tr>
 {% else %}
@@ -508,4 +531,105 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </form>
     </div>
 </div>
+<!-- Ürün Düzenleme Modalı -->
+<div id="editProductModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Ürünü Düzenle</h2>
+            <button type="button" onclick="closeEditModal()" class="text-gray-500 hover:text-black">✕</button>
+        </div>
+
+        <form id="editProductForm" method="POST" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Barkod No</label>
+                    <input type="text" name="barkod" id="edit_barkod" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Ürün Adı</label>
+                    <input type="text" name="urun_adi" id="edit_urun_adi" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Kategori</label>
+                    <select name="kategori_id" id="edit_kategori_id" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                        {% for k in kategoriler %}
+                        <option value="{{ k.KategoriID }}">{{ k.KategoriAdi }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Marka</label>
+                    <select name="marka_id" id="edit_marka_id" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                        {% for m in markalar %}
+                        <option value="{{ m.MarkaID }}">{{ m.MarkaAdi }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Tedarikçi</label>
+                    <select name="tedarikci_id" id="edit_tedarikci_id" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                        {% for t in tedarikciler %}
+                        <option value="{{ t.TedarikciID }}">{{ t.TedarikciAdi }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Alış Fiyatı (₺)</label>
+                    <input type="number" step="0.01" name="alis_fiyati" id="edit_alis_fiyati" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Satış Fiyatı (₺)</label>
+                    <input type="number" step="0.01" name="satis_fiyati" id="edit_satis_fiyati" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Stok Miktarı</label>
+                    <input type="number" name="stok_miktari" id="edit_stok_miktari" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-medium">Kritik Stok</label>
+                    <input type="number" name="kritik_stok" id="edit_kritik_stok" required class="w-full rounded-lg border px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-medium">SKT</label>
+                    <input type="date" name="skt" id="edit_skt" class="w-full rounded-lg border px-3 py-2 text-sm">
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3">
+                <button type="button" onclick="closeEditModal()" class="rounded-lg border px-4 py-2 text-sm">İptal</button>
+                <button type="submit" class="rounded-lg bg-black px-4 py-2 text-sm font-medium text-white">Değişiklikleri Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openEditModal(id, barkod, urunAdi, kategoriId, markaId, tedarikciId, alis, satis, stok, kritik, skt) {
+    document.getElementById('editProductForm').action = '/products/edit/' + id;
+    document.getElementById('edit_barkod').value = barkod;
+    document.getElementById('edit_urun_adi').value = urunAdi;
+    document.getElementById('edit_kategori_id').value = kategoriId;
+    document.getElementById('edit_marka_id').value = markaId;
+    document.getElementById('edit_tedarikci_id').value = tedarikciId;
+    document.getElementById('edit_alis_fiyati').value = alis;
+    document.getElementById('edit_satis_fiyati').value = satis;
+    document.getElementById('edit_stok_miktari').value = stok;
+    document.getElementById('edit_kritik_stok').value = kritik;
+    document.getElementById('edit_skt').value = skt;
+    document.getElementById('editProductModal').classList.remove('hidden');
+}
+
+function closeEditModal() {
+    document.getElementById('editProductModal').classList.add('hidden');
+}
+</script>
 </body></html>

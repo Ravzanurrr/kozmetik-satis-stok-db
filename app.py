@@ -69,7 +69,10 @@ def products():
                 u.SatisFiyati,
                 u.StokMiktari,
                 u.KritikStokSeviyesi,
-                u.SonKullanmaTarihi
+                u.SonKullanmaTarihi,
+                u.KategoriID,
+                u.MarkaID,
+                u.TedarikciID
             FROM Urunler u
             INNER JOIN Kategoriler k ON u.KategoriID = k.KategoriID
             INNER JOIN Markalar m ON u.MarkaID = m.MarkaID
@@ -137,7 +140,47 @@ def add_product():
         return redirect(url_for('products'))
     except Exception as e:
         return f"Ürün eklenirken hata oluştu: {e}"
+@app.route('/products/edit/<int:urun_id>', methods=['POST'])
+def edit_product(urun_id):
 
+    try:
+        barkod = request.form['barkod']
+        urun_adi = request.form['urun_adi']
+        kategori_id = request.form['kategori_id']
+        marka_id = request.form['marka_id']
+        tedarikci_id = request.form['tedarikci_id']
+        alis_fiyati = request.form['alis_fiyati']
+        satis_fiyati = request.form['satis_fiyati']
+        stok_miktari = request.form['stok_miktari']
+        kritik_stok = request.form['kritik_stok']
+        skt = request.form['skt'] or None
+
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("""
+            UPDATE Urunler
+            SET BarkodNo = ?, UrunAdi = ?, KategoriID = ?, MarkaID = ?,
+                TedarikciID = ?, AlisFiyati = ?, SatisFiyati = ?,
+                StokMiktari = ?, KritikStokSeviyesi = ?, SonKullanmaTarihi = ?
+            WHERE UrunID = ?
+        """, (barkod, urun_adi, kategori_id, marka_id, tedarikci_id,
+              alis_fiyati, satis_fiyati, stok_miktari, kritik_stok, skt, urun_id))
+        conn.commit()
+        conn.close()
+        return redirect(url_for('products'))
+    except Exception as e:
+        return f"Ürün güncellenirken hata oluştu: {e}"
+@app.route('/products/delete/<int:urun_id>', methods=['POST'])
+def delete_product(urun_id):
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("UPDATE Urunler SET AktifMi = 0 WHERE UrunID = ?", (urun_id,))
+        conn.commit()
+        conn.close()
+        return redirect(url_for('products'))
+    except Exception as e:
+        return f"Ürün silinirken hata oluştu: {e}"
 @app.route('/pos')
 def pos():
     return render_template('pos.html')
