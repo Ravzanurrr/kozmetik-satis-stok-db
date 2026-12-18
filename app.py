@@ -3,6 +3,9 @@ import hashlib
 from datetime import datetime
 from flask import jsonify
 import pyodbc
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
 @app.before_request
@@ -28,7 +31,7 @@ def erisim_kontrolu():
 def tl_filter(value):
     sayi = float(value or 0)
     return '₺' + f"{sayi:,.2f}".replace(',', 'X').replace('.', ',').replace('X', '.')
-app.secret_key = 'x19_cosmetics_gizli_anahtar'
+app.secret_key = os.environ.get('SECRET_KEY', 'gelistirme-anahtari')
 
 # MS SQL Server Bağlantı Ayarı
 DB_CONFIG = (
