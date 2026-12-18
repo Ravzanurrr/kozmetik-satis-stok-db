@@ -2,53 +2,77 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Personel - X19 Cosmetics</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 24px; background: #f8f5f6; color: #222; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .nav-links a { margin-right: 12px; text-decoration: none; color: #6b2737; font-weight: bold; }
-    table { width: 100%; border-collapse: collapse; background: #fff; }
-    th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
-    th { background: #6b2737; color: #fff; }
-  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <div class="top-bar">
-    <h2>Personel Listesi</h2>
-    <div class="nav-links">
-      <a href="/dashboard">Ana Sayfa</a>
-      <a href="/pos">Kasa / Satış</a>
-      <a href="/products">Ürünler &amp; Stok</a>
-      <a href="/sales-history">Satış Geçmişi</a>
-      <a href="/staff">Personel</a>
-    </div>
-  </div>
+<body class="bg-rose-50 text-gray-800">
+  <div class="flex min-h-screen">
 
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Ad Soyad</th>
-        <th>Kullanıcı Adı</th>
-        <th>E-posta</th>
-        <th>Rol</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for p in personeller %}
-      <tr>
-        <td>{{ p.KullaniciID }}</td>
-        <td>{{ p.Ad }} {{ p.Soyad }}</td>
-        <td>{{ p.KullaniciAdi }}</td>
-        <td>{{ p.Email }}</td>
-        <td>{{ p.RolAdi }}</td>
-      </tr>
-      {% else %}
-      <tr>
-        <td colspan="5">Kayıtlı personel bulunmuyor.</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+    <!-- Sol menü -->
+    <aside class="w-64 bg-white border-r border-rose-100 p-5 flex flex-col">
+      <div>
+        <h1 class="text-xl font-bold text-rose-800">X19 Cosmetics</h1>
+        <p class="text-xs text-rose-400 mt-1">Güzelliğin 19 katı</p>
+      </div>
+
+      <nav class="mt-8 space-y-1 text-sm font-medium">
+        <a href="/dashboard" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Ana Sayfa</a>
+        <a href="/pos" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Kasa / Satış</a>
+        <a href="/products" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Ürünler &amp; Stok</a>
+        <a href="/sales-history" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Satış Geçmişi</a>
+        {% if session.get('rol') == 'Mudur' %}
+        <a href="/staff" class="block px-3 py-2 rounded-lg bg-rose-100 text-rose-800">Personel</a>
+        {% endif %}
+      </nav>
+
+      <div class="mt-auto pt-6 border-t border-rose-100">
+        <p class="text-sm font-semibold">{{ session.get('ad_soyad') }}</p>
+        <p class="text-xs text-gray-500">{{ session.get('rol') }}</p>
+        <a href="/logout" class="inline-block mt-3 text-sm text-rose-700 hover:underline">Çıkış yap</a>
+      </div>
+    </aside>
+
+    <!-- İçerik -->
+    <main class="flex-1 p-8">
+      <h2 class="text-2xl font-bold text-rose-900">Personel Listesi</h2>
+      <p class="text-sm text-gray-500 mt-1">Bu sayfayı sadece mağaza müdürü görebilir</p>
+
+      <div class="mt-6 bg-white rounded-xl shadow-sm border border-rose-100 overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-rose-50 text-rose-900 text-left">
+            <tr>
+              <th class="px-4 py-3 font-semibold">ID</th>
+              <th class="px-4 py-3 font-semibold">Ad Soyad</th>
+              <th class="px-4 py-3 font-semibold">Kullanıcı Adı</th>
+              <th class="px-4 py-3 font-semibold">E-posta</th>
+              <th class="px-4 py-3 font-semibold">Rol</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rose-50">
+            {% for p in personeller %}
+            <tr class="hover:bg-rose-50/50">
+              <td class="px-4 py-3 text-gray-500">{{ p.KullaniciID }}</td>
+              <td class="px-4 py-3 font-medium">{{ p.Ad }} {{ p.Soyad }}</td>
+              <td class="px-4 py-3">{{ p.KullaniciAdi }}</td>
+              <td class="px-4 py-3 text-gray-600">{{ p.Email }}</td>
+              <td class="px-4 py-3">
+                {% if p.RolAdi == 'Mudur' %}
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">{{ p.RolAdi }}</span>
+                {% else %}
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">{{ p.RolAdi }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5" class="px-4 py-8 text-center text-gray-400">Kayıtlı personel bulunmuyor.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
