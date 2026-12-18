@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erişim Yok - X19 Cosmetics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-rose-50 text-gray-800">
+  <div class="flex min-h-screen">
+
+    <!-- Sol menü -->
+    <aside class="w-64 bg-white border-r border-rose-100 p-5 flex flex-col">
+      <div>
+        <h1 class="text-xl font-bold text-rose-800">X19 Cosmetics</h1>
+        <p class="text-xs text-rose-400 mt-1">Güzelliğin 19 katı</p>
+      </div>
+
+      <nav class="mt-8 space-y-1 text-sm font-medium">
+        <a href="/dashboard" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Ana Sayfa</a>
+        <a href="/pos" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Kasa / Satış</a>
+        <a href="/products" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Ürünler &amp; Stok</a>
+        <a href="/sales-history" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Satış Geçmişi</a>
+        {% if session.get('rol') == 'Mudur' %}
+        <a href="/staff" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-rose-50">Personel</a>
+        {% endif %}
+      </nav>
+
+      <div class="mt-auto pt-6 border-t border-rose-100">
+        <p class="text-sm font-semibold">{{ session.get('ad_soyad') }}</p>
+        <p class="text-xs text-gray-500">{{ session.get('rol') }}</p>
+        <a href="/logout" class="inline-block mt-3 text-sm text-rose-700 hover:underline">Çıkış yap</a>
+      </div>
+    </aside>
+
+    <!-- İçerik -->
+    <main class="flex-1 flex items-center justify-center p-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-rose-100 p-10 max-w-md text-center">
+        <p class="text-6xl font-bold text-rose-300">403</p>
+        <h2 class="mt-4 text-2xl font-bold text-rose-900">Bu sayfaya erişim yetkiniz yok</h2>
+        <p class="mt-3 text-sm text-gray-500">Bu işlem sadece mağaza müdürü tarafından yapılabilir.</p>
+        <a href="/dashboard" class="inline-block mt-6 px-5 py-2.5 rounded-lg bg-rose-800 text-white text-sm font-semibold hover:bg-rose-900">Ana sayfaya dön</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

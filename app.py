@@ -21,12 +21,7 @@ def erisim_kontrolu():
     # Sadece müdürün girebildiği sayfalar
     mudur_sayfalari = ('staff', 'add_product', 'edit_product', 'delete_product')
     if request.endpoint in mudur_sayfalari and session.get('rol') != 'Mudur':
-        return (
-            "<h2>Bu sayfaya erişim yetkiniz yok.</h2>"
-            "<p>Bu işlem sadece mağaza müdürü tarafından yapılabilir.</p>"
-            "<a href='/dashboard'>Ana sayfaya dön</a>",
-            403
-        )
+                return render_template('403.html'), 403
 @app.template_filter('tl')
 def tl_filter(value):
     sayi = float(value or 0)
@@ -386,7 +381,26 @@ def pos_checkout():
             cursor.execute("SELECT TOP 1 KullaniciID FROM Kullanicilar ORDER BY KullaniciID ASC")
             row_k = cursor.fetchone()
             kullanici_id = row_k[0] if row_k else None
-        toplam_tutar = sum(float(item['price']) * int(item['qty']) for item in items)
+
+        # Fiyatı tarayıcıdan değil, veritabanından oku (güvenlik)
+        kalemler = []
+        toplam_tutar = 0
+        for item in items:
+            adet = int(item['qty'])
+            if adet <= 0:
+                return jsonify({'success': False, 'message': 'Geçersiz adet!'}), 400
+            cursor.execute(
+                "SELECT SatisFiyati, StokMiktari FROM Urunler WHERE UrunID = ? AND AktifMi = 1",
+                (int(item['id']),)
+            )
+            row_u = cursor.fetchone()
+            if not row_u:
+                return jsonify({'success': False, 'message': 'Ürün bulunamadı!'}), 400
+            if adet > row_u[1]:
+                return jsonify({'success': False, 'message': 'Yetersiz stok!'}), 400
+            fiyat = float(row_u[0])
+            kalemler.append((int(item['id']), adet, fiyat))
+            toplam_tutar += fiyat * adet
 
         # 1) Satislar tablosuna ana kaydı ekle
         cursor.execute("""
@@ -396,14 +410,12 @@ def pos_checkout():
         """, (fis_no, kullanici_id, toplam_tutar, odeme_turu))
         satis_id = cursor.fetchone()[0]
 
-        # 2) SatisDetaylari tablosuna ürünleri ekle ve stoktan düş
-        for item in items:
+        # 2) SatisDetaylari tablosuna ürünleri ekle (stoku trigger düşürür)
+        for urun_id, adet, fiyat in kalemler:
             cursor.execute("""
                 INSERT INTO SatisDetaylari (SatisID, UrunID, Adet, BirimSatisFiyati)
                 VALUES (?, ?, ?, ?)
-            """, (satis_id, int(item['id']), int(item['qty']), float(item['price'])))
-
-            
+            """, (satis_id, urun_id, adet, fiyat))
 
         conn.commit()
         return jsonify({'success': True, 'satis_id': satis_id, 'fis_no': fis_no})
