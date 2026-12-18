@@ -296,9 +296,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
                     <span data-design-text-token="label-md">Kategori</span>
                   </th>
+                  {% if session.get('rol') == 'Mudur' %}
                   <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
                     <span data-design-text-token="label-md">Alış Fiyatı (₺)</span>
                   </th>
+                  {% endif %}
                   <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
                     <span data-design-text-token="label-md">Satış Fiyatı (₺)</span>
                   </th>
@@ -328,9 +330,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <td class="px-gutter-md py-gutter-md text-body-md text-light-on-surface-variant">
         {{ u.KategoriAdi }}
     </td>
+    {% if session.get('rol') == 'Mudur' %}
     <td class="px-gutter-md py-gutter-md text-body-md">
         ₺{{ "%.2f"|format(u.AlisFiyati) }}
     </td>
+    {% endif %}
     <td class="px-gutter-md py-gutter-md text-body-md font-semibold">
         ₺{{ "%.2f"|format(u.SatisFiyati) }}
     </td>

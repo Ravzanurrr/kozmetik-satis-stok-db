@@ -263,7 +263,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">{{ islem_sayisi }} satış işlemi</span>
             </div>
           </article>
-
+{% if session.get('rol') == 'Mudur' %}
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
               <span class="font-body text-label-md text-light-on-surface-variant">Net Kâr</span>
@@ -274,7 +274,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Ort. satış: {{ ((toplam_satis / islem_sayisi) if islem_sayisi else 0) | tl }}</span>
             </div>
           </article>
-
+{% endif %}
           <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
               <span class="font-body text-label-md text-light-on-surface-variant">Kritik Stok Uyarıları</span>
@@ -325,9 +325,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
                     <span data-design-text-token="label-md">Marka</span>
                   </th>
+                  {% if session.get('rol') == 'Mudur' %}
                   <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
                     <span data-design-text-token="label-md">Alış Fiyatı</span>
                   </th>
+                  {% endif %}
                   <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">
                     <span data-design-text-token="label-md">Satış Fiyatı</span>
                   </th>
@@ -351,9 +353,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="px-gutter-md py-gutter-md">
                     <span class="font-body text-body-md text-light-on-surface">{{ u.MarkaAdi }}</span>
                   </td>
+                  {% if session.get('rol') == 'Mudur' %}
                   <td class="px-gutter-md py-gutter-md">
                     <span class="font-body text-body-md text-light-on-surface-variant tabular-nums">{{ u.AlisFiyati | tl }}</span>
                   </td>
+                  {% endif %}
                   <td class="px-gutter-md py-gutter-md">
                     <span class="font-body text-title-md text-light-on-surface tabular-nums">{{ u.SatisFiyati | tl }}</span>
                   </td>
